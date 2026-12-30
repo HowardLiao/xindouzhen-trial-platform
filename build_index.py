@@ -11,12 +11,13 @@ roles = [
  ("finance","金流／財務負責人","建洲","慈汶"),("marketing","行銷／名單負責人","欣燁","建洲"),
  ("store","上架負責人","建洲","Howard"),("admin","行政／公司窗口","建洲","芮郗"),
  ("partnerLead","鑫鬥陣窗口","欣燁","晉杰"),("partner","鑫鬥陣伙伴","欣燁","晉杰"),
+ ("qa","測試人員","修哥","待填"),
 ]
 # section: id,title,gate, items title|A|R
 S = [
 ("A","法遵與消費者保護","法遵",["娛樂定位定案：點數不可兌現、不可轉讓、禁止私下交易|boss|legal","律師就玩法與收費方式出具書面意見|legal|legal","服務條款、遊戲管理規則、退費規則定版|legal|product","隱私權政策與個資蒐集告知（目的、類別、保存、刪除窗口）|legal|admin","定型化契約審閱期與未滿18歲法定代理人同意標示|legal|product","遊戲歷程與牌局紀錄保存至少30日可查詢|legal|tech","廣告與商店文案紅線核對：不出現贏錢、出金、換現金暗示|legal|marketing","責任遊戲：儲值上限、冷靜期、自我限制入口|product|tech","客訴與爭議處理法源與回覆時限寫入SOP|csLead|cs","法遵文件版本管理與簽核留檔|legal|admin"]),
 ("B","公司品牌與帳號","法遵",["營業登記項目與經營主體確認|boss|admin","平台名稱與商標權利狀態確認|boss|admin","公司網域、官網、客服信箱與電話就緒|admin|tech","Apple組織帳號與D-U-N-S資料補齊送件|store|admin","Google Play組織帳號驗證送件|store|admin","品牌素材定版：鬥陣聯盟遊戲Logo、HZ公司Logo|product|marketing","對外聯絡窗口與媒體／主管機關回應流程|boss|admin","公司文件與印鑑使用授權清單|boss|admin"]),
-("C","產品凍結","產品",["試營運遊戲清單凍結（先1–2款）|product|tech","玩法規則、台數與結算表定版公告|product|ops","新手教學與快速配桌流程完成|product|tech","排行榜、任務、送金幣等活動規格凍結|product|ops","已知Bug清單與嚴重度分級、修復排程|tech|product","版本凍結日與變更核准流程|product|tech","測試報告簽核（規則、結算、斷線重連）|tech|product"]),
+("C","產品凍結","產品",["試營運遊戲清單凍結（先1–2款）|product|tech","玩法規則、台數與結算表定版公告|product|ops","新手教學與快速配桌流程完成|product|tech","排行榜、任務、送金幣等活動規格凍結|product|ops","已知Bug清單與嚴重度分級、修復排程|tech|product","版本凍結日與變更核准流程|product|tech","測試報告簽核（規則、結算、斷線重連）|tech|qa"]),
 ("D","技術／SRE／資安","技術",["正式與測試環境分離、版號可追溯|tech|tech","Server authoritative：洗牌、發牌、判定、結算在伺服器|tech|tech","WebSocket連線、斷線重連、牌局恢復|tech|tech","負載測試：同時在線、同時開桌、配桌等待時間|tech|ops","資料庫備份與還原演練完成|tech|tech","監控告警與值班on-call表上線|tech|ops","WAF／DDoS防護、TLS、網域設定|tech|tech","後台MFA、權限分級、操作稽核log|tech|risk","金鑰與密鑰管理（不進版控、不貼聊天）|tech|tech","弱點掃描／滲透測試與修復|tech|risk","回滾方案與停機公告模板演練|tech|ops","RNG與每局事件log可重播查核|risk|tech","IAM認證：所有登入者一律用盛欣Gmail（Google Workspace shengxingamers.com）做IAM/SSO認證，如Howard liao.howard@shengxingamers.com|tech|admin","IAM網域限制：僅允許@shengxingamers.com帳號登入後台，個人Gmail與外部帳號一律拒絕|tech|risk","IAM群組與權限對應：依角色建Google群組（技術/法遵/客服/風控/金流/上架/鑫鬥陣），最小權限RBAC|tech|admin","IAM強制MFA（兩步驟驗證）與登入稽核log，異常登入告警|tech|risk","IAM到職開通/離職停用流程：人員異動24小時內同步權限，鑫鬥陣伙伴帳號到期自動停用|admin|tech"]),
 ("E","防弊風控","防弊",["多帳號與裝置指紋偵測|risk|tech","同桌串通、故意輸分（chip dumping）偵測|risk|tech","機器人／外掛偵測與處置流程|risk|tech","異常儲值與異常贏分警示門檻|risk|finance","封號、凍結、申訴與解封核准流程|risk|csLead","風控案件日報與誤判回顧|risk|ops","排行榜防刷與異常帳號排除|risk|product","代理／推廣伙伴行為紅線：不兌現、不以輸贏抽成|risk|partnerLead","疑似私下交易通報與證據保全|risk|cs"]),
 ("F","金流","金流",["第一期是否收費定案（建議先不收費或只發測試點數）|boss|finance","App內點數販售走Apple IAP／Google Play Billing|finance|store","點數定價、效期、不可兌現標示清楚|finance|product","儲值入帳、補單、退款、chargeback流程|finance|csLead","發票開立與對帳流程（每日）|finance|admin","儲值上限與異常交易警示|finance|risk","金流商／商店抽成試算與毛利確認|finance|boss","客服查單權限最小化、不可自行承諾退費|csLead|cs"]),
