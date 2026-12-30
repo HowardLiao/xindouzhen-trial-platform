@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+import base64, json, pathlib
+root = pathlib.Path(__file__).parent
+def b64(p): return "data:image/png;base64," + base64.b64encode((root/p).read_bytes()).decode()
+
+roles = [
+ ("boss","老闆","吳總經理","廖副總"),("tech","技術負責人","廖副總","琮緯"),
+ ("legal","法遵負責人／律師","廖副總","建洲"),("product","產品負責人","欣燁","建洲"),
+ ("ops","營運負責人","欣燁","建洲"),("csLead","客服當責者","欣燁","晉杰"),
+ ("cs","客服人員","晉杰","玟儀"),("risk","風控負責人","元翔","琮緯"),
+ ("finance","金流／財務負責人","建洲","慈汶"),("marketing","行銷／名單負責人","欣燁","建洲"),
+ ("store","上架負責人","建洲","廖副總"),("admin","行政／公司窗口","建洲","芮郗"),
+ ("partnerLead","鑫鬥陣窗口","欣燁","晉杰"),("partner","鑫鬥陣伙伴","欣燁","晉杰"),
+]
+# section: id,title,gate, items title|A|R
+S = [
+("A","法遵與消費者保護","法遵",["娛樂定位定案：點數不可兌現、不可轉讓、禁止私下交易|boss|legal","律師就玩法與收費方式出具書面意見|legal|legal","服務條款、遊戲管理規則、退費規則定版|legal|product","隱私權政策與個資蒐集告知（目的、類別、保存、刪除窗口）|legal|admin","定型化契約審閱期與未滿18歲法定代理人同意標示|legal|product","遊戲歷程與牌局紀錄保存至少30日可查詢|legal|tech","廣告與商店文案紅線核對：不出現贏錢、出金、換現金暗示|legal|marketing","責任遊戲：儲值上限、冷靜期、自我限制入口|product|tech","客訴與爭議處理法源與回覆時限寫入SOP|csLead|cs","法遵文件版本管理與簽核留檔|legal|admin"]),
+("B","公司品牌與帳號","法遵",["營業登記項目與經營主體確認|boss|admin","平台名稱與商標權利狀態確認|boss|admin","公司網域、官網、客服信箱與電話就緒|admin|tech","Apple組織帳號與D-U-N-S資料補齊送件|store|admin","Google Play組織帳號驗證送件|store|admin","品牌素材定版：鬥陣聯盟遊戲Logo、HZ公司Logo|product|marketing","對外聯絡窗口與媒體／主管機關回應流程|boss|admin","公司文件與印鑑使用授權清單|boss|admin"]),
+("C","產品凍結","產品",["試營運遊戲清單凍結（先1–2款）|product|tech","玩法規則、台數與結算表定版公告|product|ops","新手教學與快速配桌流程完成|product|tech","排行榜、任務、送金幣等活動規格凍結|product|ops","已知Bug清單與嚴重度分級、修復排程|tech|product","版本凍結日與變更核准流程|product|tech","測試報告簽核（規則、結算、斷線重連）|tech|product"]),
+("D","技術／SRE／資安","技術",["正式與測試環境分離、版號可追溯|tech|tech","Server authoritative：洗牌、發牌、判定、結算在伺服器|tech|tech","WebSocket連線、斷線重連、牌局恢復|tech|tech","負載測試：同時在線、同時開桌、配桌等待時間|tech|ops","資料庫備份與還原演練完成|tech|tech","監控告警與值班on-call表上線|tech|ops","WAF／DDoS防護、TLS、網域設定|tech|tech","後台MFA、權限分級、操作稽核log|tech|risk","金鑰與密鑰管理（不進版控、不貼聊天）|tech|tech","弱點掃描／滲透測試與修復|tech|risk","回滾方案與停機公告模板演練|tech|ops","RNG與每局事件log可重播查核|risk|tech"]),
+("E","防弊風控","防弊",["多帳號與裝置指紋偵測|risk|tech","同桌串通、故意輸分（chip dumping）偵測|risk|tech","機器人／外掛偵測與處置流程|risk|tech","異常儲值與異常贏分警示門檻|risk|finance","封號、凍結、申訴與解封核准流程|risk|csLead","風控案件日報與誤判回顧|risk|ops","排行榜防刷與異常帳號排除|risk|product","代理／推廣伙伴行為紅線：不兌現、不以輸贏抽成|risk|partnerLead","疑似私下交易通報與證據保全|risk|cs"]),
+("F","金流","金流",["第一期是否收費定案（建議先不收費或只發測試點數）|boss|finance","App內點數販售走Apple IAP／Google Play Billing|finance|store","點數定價、效期、不可兌現標示清楚|finance|product","儲值入帳、補單、退款、chargeback流程|finance|csLead","發票開立與對帳流程（每日）|finance|admin","儲值上限與異常交易警示|finance|risk","金流商／商店抽成試算與毛利確認|finance|boss","客服查單權限最小化、不可自行承諾退費|csLead|cs"]),
+("G","客服人員的當責","值班",["客服當責者定版：欣燁（備援晉杰）|boss|csLead","值班表、服務時段、尖峰加人與遞補|csLead|cs","客訴分級P0–P3與SLA首回／結案時限|csLead|cs","補償／退費／解封授權額度表，超額上呈吳總經理|boss|csLead","FAQ與話術庫定版，不得自創承諾|csLead|cs","客服紅線簽收：不私加玩家、不代儲、不承諾兌現|csLead|cs","每日營運日報：客訴量、重大案件、異常帳號|csLead|ops","品質抽查與錯誤承諾糾正、回訓|csLead|cs","客服KPI：首回時間、結案時間、重開率、升級正確率|csLead|ops"]),
+("H","教導鑫鬥陣伙伴","人與培訓",["T-14教材定版：操作手冊、FAQ話術、SOP、檢核表|partnerLead|product","T-10授課：定位紅線、產品與後台操作|tech|partnerLead","客服流程授課：分級、SLA、建單、升級|csLead|partner","T-7實機沙盒演練：斷線、結算爭議、儲值未入帳|csLead|partner","風控辨識演練：多帳號、故意輸分、異常儲值|risk|partner","個資與資安：帳密保管、資料不外流、保密簽署|legal|partner","T-3考核認證：筆試＋實機，由非本人判定|partnerLead|csLead","考核通過才給正式權限，權限清單逐人簽收|tech|partnerLead","未通過者只給測試帳號與補考安排|partnerLead|partner","T0陪跑與T+7回訓：依客訴案例修正教材|csLead|partner"]),
+("I","試營運執行","值班",["封閉邀請名單與白名單分批放量計畫|ops|marketing","試營運公告：期間、清檔／點數保留、維護時段|ops|csLead","每日檢討會：穩定度、防弊、客訴、留存|ops|csLead","放量門檻：斷線率、配桌等待、重大Bug數|ops|tech","指標儀表板：D1／D7留存、配桌成功率、完成局數|product|tech","異常暫停與回滾決策人與判準|boss|ops","試營運結束條件：轉正式／延長／回滾|boss|ops","玩家回饋蒐集與版本修正排程|product|cs"]),
+("J","舊歡樂城客戶名單：兩份分流","名單發送",["名單來源與原營運主體授權確認（未授權不抓）|boss|marketing","最小欄位抓取：不抓密碼、身分證、完整金流|tech|marketing","可發送名單判定：同意明確、未退訂、滿18、未停權、聯絡有效|marketing|csLead","待清理名單理由碼C01缺聯絡方式／C02重複|marketing|cs","待清理C03未滿18或年齡不明／C04停權異常|risk|cs","待清理C05已退訂（永久排除）／C06同意或授權不明|legal|marketing","待清理C07長期未登入分級處理|marketing|ops","清理後轉移：理由消除＋客服當責複核＋留紀錄|csLead|marketing","Send／No-Send閘門：試營運穩定、客服量能、退訂可用才首發|boss|csLead","分批發送、每日上限、退訂客訴超門檻即暫停|marketing|cs"]),
+("K","iOS／Android 雙平台上架","雙平台上架",["上架負責人定版：建洲（備援廖副總）|boss|store","Apple Developer組織帳號核准|store|admin","Google Play開發者組織帳號核准與封閉測試要求|store|admin","模擬棋牌定位申報與年齡分級正確|store|legal","台灣遊戲分級登錄與警語|legal|store","隱私標籤（Apple）／Data safety（Google）與實際一致|store|tech","帳號刪除功能App內可完成|product|tech","商店文案、截圖、描述紅線核對|marketing|legal","TestFlight／Play封閉測試給內部與鑫鬥陣演練|store|partnerLead","送審時程預留退件修改，不壓試營運當週|store|ops","Store Release Gate：雙平台正式版核准才公開與大量發送|boss|store","強制更新、發布暫停、版本回退機制|tech|store"]),
+("L","簽核與演練","值班",["Go／No-Go四方簽核：吳總經理、廖副總、欣燁、建洲|boss|admin","演練S1斷線掉局與牌局恢復|tech|cs","演練S2結算爭議查核與回覆|risk|csLead","演練S3儲值未入帳補單|finance|cs","演練S4封號申訴與解封核准|risk|csLead","演練S5疑似串通通報升級|risk|partner","演練S6舊客戶要求停止接收／質疑資料來源|csLead|legal","演練S7商店退件修改與重新送審|store|tech"]),
+("M","鑫鬥陣執行事項（8項）","人與培訓",["M1名片設計定版（QR只連官方管道）|ops|partnerLead","M1名片印製數量與發放紀錄|admin|partner","M2試營運企劃書交付（鑫鬥陣提出）|boss|partnerLead","M2先送金幣機制：額度、條件、到期、防刷幣、不可兌現|product|partnerLead","M2留存量測：D1／D7、首局完成、回訪誘因|ops|marketing","M3原歡樂城玩家清單分批找回（試營運後）|marketing|partner","M3原歡樂城代理清單分開，合法推廣定義先定案|legal|partnerLead","M4詢問鑫鬥陣：地推工作清單（地點、人力、物料）|ops|partnerLead","M4地推排程、預算、KPI與紅線核准|boss|partner","M5數位行銷企劃案交付|marketing|partnerLead","M5數位行銷企劃案請吳總簽核，未簽核不投放|boss|marketing","M6一般玩家排行榜規格（週／月榜、重置）|product|tech","M6排行榜隱私opt-out與防刷榜獎勵規則|risk|product","M7玩家溝通管道建站外（LINE社群／FB社團／Discord擇一）|csLead|partner","M7站外版規與管理員排班：站外不免責、禁私下交易招攬|csLead|cs","M8 App／Android儲值後開始玩：入帳確認→教學→快速配桌第一局|product|cs"]),
+("N","負荷與備援","人與培訓",["欣燁6主責負荷過重：拆分或加備援計畫|boss|ops","客服當責與執行分離複核（欣燁當責、晉杰執行）|csLead|cs","鑫鬥陣窗口與伙伴自核拆分（考核非本人判定）|partnerLead|csLead","建洲3主責＋4備援：金流對帳與上架發布複核分離|finance|store","廖副總技術＋法遵：外部律師意見背書|legal|legal","每角色備援人員填齊並完成交接清單|admin|ops"]),
+]
+questions = [
+ ("Q1","客服當責者人選","欣燁（備援晉杰）"),("Q2","鑫鬥陣角色／人數／窗口","窗口欣燁（備援晉杰）；人數待填"),
+ ("Q3","試營運起日（T0）",""),("Q4","第一期是否收費／測試點數",""),("Q5","試營運企劃書交付日",""),
+ ("Q6","先送金幣額度、效期與條件",""),("Q7","舊客戶名單來源位置與授權",""),("Q8","名單發送通道、每日上限、暫停門檻",""),
+ ("Q9","上架地區與年齡政策",""),("Q10","App內是否販售點數與定價",""),("Q11","Apple／Google組織帳號與D-U-N-S現況",""),
+ ("Q12","App形態與簽章保管方式",""),("Q13","地推地點、人力與預算",""),("Q14","數位行銷企劃案吳總簽核時程",""),
+ ("Q15","站外溝通管道選擇與管理員",""),("Q16","負荷拆分與備援人選定案",""),
+]
+items=[]; sections=[]
+for sid,title,gate,arr in S:
+    sections.append({"id":sid,"title":title,"gate":gate})
+    for i,it in enumerate(arr,1):
+        t,a,r=it.split("|"); items.append({"id":f"{sid}{i}","section":sid,"title":t,"a":a,"r":r})
+data={"roles":[{"key":k,"label":l,"name":n,"backup":b} for k,l,n,b in roles],
+      "sections":sections,"items":items,
+      "questions":[{"id":q,"label":l,"preset":p} for q,l,p in questions]}
+html = r"""<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>鑫鬥陣試營運當責平台</title>
+<style>
+:root{--bg:#14101f;--card:#211a33;--line:#3d3358;--txt:#f3efff;--mut:#b9aede;--acc:#ff7a1a;--gold:#ffc233;--ok:#2ecc71;--bad:#ff5252;--warn:#ffb020}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--txt)}
+header{padding:22px 18px;background:linear-gradient(135deg,#2a1450,#571b6e 55%,#8a1c1c);text-align:center}
+.logos{display:flex;justify-content:center;align-items:center;gap:18px}.logos img{width:92px;height:92px;object-fit:contain;border-radius:18px;background:#fff}
+h1{margin:12px 0 4px;font-size:clamp(26px,5vw,42px);letter-spacing:2px}.sub{color:#ffe9c9;margin:0}
+main{max-width:1180px;margin:auto;padding:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.gate{border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.dot{width:16px;height:16px;border-radius:50%;display:inline-block;background:var(--warn)}.gate.go .dot{background:var(--ok)}.gate.no .dot{background:var(--bad)}
+.toolbar{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5;display:flex;flex-wrap:wrap;gap:8px}
+input,select,textarea{background:#17122a;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px}
+button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;font-weight:700}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.person{border:1px solid var(--line);border-radius:10px;padding:12px}
+.tag{display:inline-block;background:#3a2a63;border-radius:20px;padding:2px 9px;font-size:12px;margin:2px}.hot{background:#7a1f1f}.warm{background:#7a5410}
+.bar{height:10px;background:#17122a;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--gold))}
+.item{border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0}.item.done{opacity:.75}.meta{color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:8px}label{font-size:12px;color:var(--mut);display:block}
+.redline{border-left:5px solid var(--bad)}a{color:var(--gold)}@media(max-width:640px){.logos img{width:68px;height:68px}}
+</style></head><body>
+<header><div class="logos"><img alt="鬥陣聯盟 遊戲 Logo" src="__GAME__"><img alt="HZ 公司 Logo" src="__HZ__"></div>
+<h1>鑫鬥陣試營運當責平台</h1><p class="sub">棋牌線上平台試營運檢核表・誰當責、誰執行、誰備援，一眼看清</p></header>
+<main>
+<section class="card"><h2>Go／No-Go 閘門</h2><div id="gates" class="gates"></div><p id="overall"></p></section>
+<section class="card redline"><h2>法遵紅線</h2><ul>
+<li>娛樂定位；點數不可兌現、不可轉讓，禁止私下交易與幣商回收。</li>
+<li>代理／推廣伙伴不以玩家輸贏抽成，不經手現金兌換。</li>
+<li>玩家溝通管道建站外不等於免責：官方經營仍須版規、巡查、刪文停權並留紀錄。</li>
+<li>未滿18歲不得參與；行銷名單已退訂者永久排除。</li></ul></section>
+<section class="card"><h2>人員切分：誰當責、誰執行、誰備援</h2><div id="people" class="people"></div>
+<p class="meta">負荷標記：欣燁 6 主責最重（產品、營運、客服當責、行銷名單、鑫鬥陣窗口、鑫鬥陣伙伴）；建洲 3 主責＋4 備援為隱藏負荷；廖副總技術＋法遵，法遵需外部律師背書。</p></section>
+<div class="toolbar">
+<input id="q" type="search" placeholder="搜尋檢核項目…" style="flex:2;min-width:180px">
+<select id="fPerson"><option value="">依人員看（全部）</option></select>
+<select id="fStatus"><option value="">全部狀態</option><option value="todo">未開始</option><option value="doing">進行中</option><option value="done">完成</option><option value="blocked">阻塞</option><option value="na">不適用</option></select>
+<select id="fSection"><option value="">全部章節</option></select>
+<button id="copyBtn">複製進度摘要</button><button id="dlBtn">下載 JSON</button><button id="resetBtn">重置進度</button>
+</div>
+<div id="sections"></div>
+<section class="card"><h2>待確認 Q1–Q16</h2><div id="questions" class="grid"></div></section>
+<section class="card"><h2>簽核</h2><div class="grid" id="signs"></div></section>
+<p class="meta">內部文件，含人員姓名；進度保存在此瀏覽器 localStorage。勾選完成前請填驗收證據。</p>
+</main>
+<script>
+const DATA=__DATA__;
+const KEY="xindouzhen-trial-checklist-v1";
+let state=JSON.parse(localStorage.getItem(KEY)||"{}");
+state.items=state.items||{}; state.answers=state.answers||{};
+const role=k=>DATA.roles.find(r=>r.key===k);
+const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// people
+const counts={}; DATA.roles.forEach(r=>counts[r.name]={a:0,r:0,roles:[]});
+DATA.roles.forEach(r=>counts[r.name].roles.push(r.label));
+DATA.items.forEach(it=>{counts[role(it.a).name].a++;counts[role(it.r).name].r++;});
+document.getElementById("people").innerHTML=DATA.roles.map(r=>`<div class="person"><b>${esc(r.label)}</b><br>${esc(r.name)} <span class="meta">備援 ${esc(r.backup)}</span><br><span class="tag">A ${DATA.items.filter(i=>i.a===r.key).length}</span><span class="tag">R ${DATA.items.filter(i=>i.r===r.key).length}</span>
+<button onclick="filterPerson('${esc(r.name)}')">只看此人</button></div>`).join("")+
+Object.entries(counts).filter(([n,c])=>c.roles.length>1).map(([n,c])=>`<div class="person"><b>${esc(n)}</b> 兼 ${c.roles.length} 角<br><span class="tag ${c.roles.length>=6?"hot":c.roles.length>=3?"warm":""}">A ${c.a}／R ${c.r}</span><div class="meta">${c.roles.join("、")}</div></div>`).join("");
+const fp=document.getElementById("fPerson");
+[...new Set(DATA.roles.map(r=>r.name))].forEach(n=>fp.innerHTML+=`<option>${esc(n)}</option>`);
+const fs=document.getElementById("fSection");
+DATA.sections.forEach(s=>fs.innerHTML+=`<option value="${s.id}">${s.id}. ${esc(s.title)}</option>`);
+function filterPerson(n){fp.value=n;render();window.scrollTo({top:600,behavior:"smooth"});}
+function itemState(id){return state.items[id]||{status:"todo",owner:"",evidence:"",due:""};}
+function render(){
+ const q=document.getElementById("q").value.trim(),person=fp.value,st=document.getElementById("fStatus").value,sec=fs.value;
+ document.getElementById("sections").innerHTML=DATA.sections.map(s=>{
+  const all=DATA.items.filter(i=>i.section===s.id);
+  const done=all.filter(i=>["done","na"].includes(itemState(i.id).status)).length;
+  const pct=all.length?Math.round(done/all.length*100):0;
+  const shown=all.filter(i=>{
+    const v=itemState(i.id);
+    return (!sec||sec===s.id)&&(!st||v.status===st)&&(!person||role(i.a).name===person||role(i.r).name===person)
+      &&(!q||(i.id+i.title+role(i.a).label+role(i.r).label).includes(q));});
+  if(!shown.length)return"";
+  return `<section class="card"><h2>${s.id}. ${esc(s.title)}</h2><div class="bar"><i style="width:${pct}%"></i></div>
+  <p class="meta">完成 ${done}／${all.length}（${pct}%）・閘門：${esc(s.gate)}</p>`+
+  shown.map(i=>{const v=itemState(i.id);return `<div class="item ${v.status==="done"?"done":""}">
+   <label style="font-size:15px;color:var(--txt)"><input type="checkbox" ${v.status==="done"?"checked":""} onchange="setItem('${i.id}','status',this.checked?'done':'todo')">
+   <b>${i.id}</b> ${esc(i.title)}</label>
+   <div class="meta">A 當責：${esc(role(i.a).label)}（${esc(role(i.a).name)}）・R 執行：${esc(role(i.r).label)}（${esc(role(i.r).name)}）</div>
+   <div class="grid">
+    <label>狀態<select onchange="setItem('${i.id}','status',this.value)">
+     ${[["todo","未開始"],["doing","進行中"],["done","完成"],["blocked","阻塞"],["na","不適用"]].map(([x,t])=>`<option value="${x}" ${v.status===x?"selected":""}>${t}</option>`).join("")}</select></label>
+    <label>負責人姓名<input value="${esc(v.owner)}" placeholder="${esc(role(i.r).name)}" onchange="setItem('${i.id}','owner',this.value)"></label>
+    <label>期限<input type="date" value="${esc(v.due)}" onchange="setItem('${i.id}','due',this.value)"></label>
+    <label>驗收證據<input value="${esc(v.evidence)}" placeholder="文件／連結／紀錄" onchange="setItem('${i.id}','evidence',this.value)"></label>
+   </div></div>`;}).join("")+"</section>";}).join("");
+ renderGates();
+}
+function renderGates(){
+ const gates=[...new Set(DATA.sections.map(s=>s.gate))];
+ document.getElementById("gates").innerHTML=gates.map(g=>{
+  const its=DATA.items.filter(i=>DATA.sections.find(s=>s.id===i.section).gate===g);
+  const blocked=its.some(i=>itemState(i.id).status==="blocked");
+  const done=its.filter(i=>["done","na"].includes(itemState(i.id).status)).length;
+  const cls=blocked?"no":done===its.length?"go":"";
+  const txt=blocked?"NO-GO 阻塞":done===its.length?"GO":"尚未達 Go";
+  return `<div class="gate ${cls}"><span class="dot"></span><br><b>${esc(g)}</b><br>${txt}<br><span class="meta">${done}／${its.length}</span></div>`;}).join("");
+ const total=DATA.items.length,done=DATA.items.filter(i=>["done","na"].includes(itemState(i.id).status)).length;
+ document.getElementById("overall").textContent=`總進度 ${done}／${total}（${Math.round(done/total*100)}%）`;
+}
+function setItem(id,k,v){state.items[id]={...itemState(id),[k]:v};save();render();}
+["q","fPerson","fStatus","fSection"].forEach(id=>document.getElementById(id).addEventListener("input",render));
+document.getElementById("questions").innerHTML=DATA.questions.map(x=>
+ `<label>${x.id} ${esc(x.label)}<input style="width:100%" value="${esc(state.answers[x.id]??x.preset)}" onchange="state.answers['${x.id}']=this.value;save()"></label>`).join("");
+document.getElementById("signs").innerHTML=["吳總經理（老闆／數位行銷簽核）","廖副總（技術／法遵）","欣燁（營運／客服當責）","建洲（金流／上架）"].map((n,i)=>
+ `<label>${n}<input style="width:100%" placeholder="簽名／日期" value="${esc(state.answers["sign"+i]||"")}" onchange="state.answers['sign${i}']=this.value;save()"></label>`).join("");
+function summary(){
+ const lines=["鑫鬥陣試營運當責平台｜進度摘要"];
+ DATA.sections.forEach(s=>{const a=DATA.items.filter(i=>i.section===s.id);
+  lines.push(`${s.id}. ${s.title}：${a.filter(i=>["done","na"].includes(itemState(i.id).status)).length}／${a.length}`);});
+ DATA.questions.forEach(x=>lines.push(`${x.id} ${x.label}：${state.answers[x.id]??x.preset??""}`));
+ return lines.join("\n");}
+document.getElementById("copyBtn").onclick=async()=>{await navigator.clipboard.writeText(summary());alert("已複製進度摘要");};
+document.getElementById("dlBtn").onclick=()=>{const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({summary:summary(),state},null,2)],{type:"application/json"}));
+ a.download="xindouzhen-checklist-progress.json";a.click();};
+document.getElementById("resetBtn").onclick=()=>{if(confirm("確定重置全部進度？")){state={items:{},answers:{}};save();location.reload();}};
+render();
+</script></body></html>
+"""
+html=html.replace("__GAME__",b64("assets/game-logo-douzhen-lianmeng.png"))
+html=html.replace("__HZ__",b64("assets/company-logo-hz.png"))
+html=html.replace("__DATA__",json.dumps(data,ensure_ascii=False))
+(root/"index.html").write_text(html,encoding="utf-8")
+print("items",len(items),"sections",len(sections),"bytes",len(html.encode()))
