@@ -51,7 +51,8 @@ html = r"""<!DOCTYPE html>
 <style>
 :root{--bg:#14101f;--card:#211a33;--line:#3d3358;--txt:#f3efff;--mut:#b9aede;--acc:#ff7a1a;--gold:#ffc233;--ok:#2ecc71;--bad:#ff5252;--warn:#ffb020}
 *{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--txt)}
-header{padding:22px 18px;background:linear-gradient(135deg,#2a1450,#571b6e 55%,#8a1c1c);text-align:center}
+header{position:relative;padding:22px 18px;background:linear-gradient(135deg,#2a1450,#571b6e 55%,#8a1c1c);text-align:center}
+.company-logo{position:absolute;top:16px;left:16px;width:76px;height:76px;object-fit:contain;border-radius:16px;background:#fff}
 .logos{display:flex;justify-content:center;align-items:center;gap:18px}.logos img{width:92px;height:92px;object-fit:contain;border-radius:18px;background:#fff}
 h1{margin:12px 0 4px;font-size:clamp(26px,5vw,42px);letter-spacing:2px}.sub{color:#ffe9c9;margin:0}
 main{max-width:1180px;margin:auto;padding:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
@@ -72,9 +73,9 @@ button.personBtn.active{background:var(--gold);color:#241a00;outline:2px solid #
 #sections{scroll-margin-top:76px}.empty{border:1px dashed var(--line);border-radius:10px;padding:22px;text-align:center;color:var(--mut)}
 input.invalid{border-color:var(--bad);outline:2px solid var(--bad)}.planMsg{color:var(--bad);font-size:13px;margin-top:6px;display:none}.planMsg.show{display:block}
 .req{color:var(--gold)}
-@media(max-width:640px){.logos img{width:68px;height:68px}}
+@media(max-width:640px){.logos img{width:68px;height:68px}.company-logo{width:52px;height:52px;top:12px;left:12px}}
 </style></head><body>
-<header><div class="logos"><img alt="鬥陣聯盟 遊戲 Logo" src="__GAME__"><img alt="HZ 公司 Logo" src="__HZ__"></div>
+<header><img class="company-logo" alt="HZ 公司 Logo" src="__HZ__"><div class="logos"><img alt="鬥陣聯盟 遊戲 Logo" src="__GAME__"></div>
 <h1>鑫鬥陣試營運當責平台</h1><p class="sub">棋牌線上平台試營運檢核表・誰當責、誰執行、誰備援，一眼看清</p></header>
 <main>
 <section class="card"><h2>Go／No-Go 閘門</h2><div id="gates" class="gates"></div><p id="overall"></p></section>
