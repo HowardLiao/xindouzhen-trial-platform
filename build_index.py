@@ -65,7 +65,14 @@ button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 1
 .bar{height:10px;background:#17122a;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--gold))}
 .item{border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0}.item.done{opacity:.75}.meta{color:var(--mut);font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:8px}label{font-size:12px;color:var(--mut);display:block}
-.redline{border-left:5px solid var(--bad)}a{color:var(--gold)}@media(max-width:640px){.logos img{width:68px;height:68px}}
+.redline{border-left:5px solid var(--bad)}a{color:var(--gold)}
+#filterStatus{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:#3a2a63;border:1px solid var(--gold);border-radius:10px;padding:10px 14px;margin:10px 0;scroll-margin-top:76px}
+#filterStatus.show{display:flex}#filterStatus b{color:var(--gold)}
+button.personBtn.active{background:var(--gold);color:#241a00;outline:2px solid #fff}
+#sections{scroll-margin-top:76px}.empty{border:1px dashed var(--line);border-radius:10px;padding:22px;text-align:center;color:var(--mut)}
+input.invalid{border-color:var(--bad);outline:2px solid var(--bad)}.planMsg{color:var(--bad);font-size:13px;margin-top:6px;display:none}.planMsg.show{display:block}
+.req{color:var(--gold)}
+@media(max-width:640px){.logos img{width:68px;height:68px}}
 </style></head><body>
 <header><div class="logos"><img alt="鬥陣聯盟 遊戲 Logo" src="__GAME__"><img alt="HZ 公司 Logo" src="__HZ__"></div>
 <h1>鑫鬥陣試營運當責平台</h1><p class="sub">棋牌線上平台試營運檢核表・誰當責、誰執行、誰備援，一眼看清</p></header>
@@ -85,32 +92,44 @@ button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 1
 <select id="fSection"><option value="">全部章節</option></select>
 <button id="copyBtn">複製進度摘要</button><button id="dlBtn">下載 JSON</button><button id="resetBtn">重置進度</button>
 </div>
+<div id="filterStatus" role="status"></div>
 <div id="sections"></div>
 <section class="card"><h2>待確認 Q1–Q16</h2><div id="questions" class="grid"></div></section>
 <section class="card"><h2>簽核</h2><div class="grid" id="signs"></div></section>
-<p class="meta">內部文件，含人員姓名；進度保存在此瀏覽器 localStorage。勾選完成前請填驗收證據。</p>
+<p class="meta">內部文件，含人員姓名；進度保存在此瀏覽器 localStorage。負責人第一次填寫每項時，必須填目標日期與規劃時間，才能標記進行中／完成；勾選完成前請填驗收證據。</p>
 </main>
 <script>
 const DATA=__DATA__;
 const KEY="xindouzhen-trial-checklist-v1";
-let state=JSON.parse(localStorage.getItem(KEY)||"{}");
+let state={};try{state=JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){state={};}
 state.items=state.items||{}; state.answers=state.answers||{};
 const role=k=>DATA.roles.find(r=>r.key===k);
-const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){alert("進度儲存失敗（瀏覽器儲存空間不足或被封鎖）");}};
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 // people
 const counts={}; DATA.roles.forEach(r=>counts[r.name]={a:0,r:0,roles:[]});
 DATA.roles.forEach(r=>counts[r.name].roles.push(r.label));
 DATA.items.forEach(it=>{counts[role(it.a).name].a++;counts[role(it.r).name].r++;});
 document.getElementById("people").innerHTML=DATA.roles.map(r=>`<div class="person"><b>${esc(r.label)}</b><br>${esc(r.name)} <span class="meta">備援 ${esc(r.backup)}</span><br><span class="tag">A ${DATA.items.filter(i=>i.a===r.key).length}</span><span class="tag">R ${DATA.items.filter(i=>i.r===r.key).length}</span>
-<button onclick="filterPerson('${esc(r.name)}')">只看此人</button></div>`).join("")+
-Object.entries(counts).filter(([n,c])=>c.roles.length>1).map(([n,c])=>`<div class="person"><b>${esc(n)}</b> 兼 ${c.roles.length} 角<br><span class="tag ${c.roles.length>=6?"hot":c.roles.length>=3?"warm":""}">A ${c.a}／R ${c.r}</span><div class="meta">${c.roles.join("、")}</div></div>`).join("");
+<button class="personBtn" data-person="${esc(r.name)}">只看此人</button></div>`).join("")+
+Object.entries(counts).filter(([n,c])=>c.roles.length>1).map(([n,c])=>`<div class="person"><b>${esc(n)}</b> 兼 ${c.roles.length} 角<br><span class="tag ${c.roles.length>=6?"hot":c.roles.length>=3?"warm":""}">A ${c.a}／R ${c.r}</span><div class="meta">${c.roles.join("、")}</div><button class="personBtn" data-person="${esc(n)}">只看此人</button></div>`).join("");
+document.querySelectorAll(".personBtn").forEach(b=>b.addEventListener("click",()=>filterPerson(b.dataset.person)));
 const fp=document.getElementById("fPerson");
 [...new Set(DATA.roles.map(r=>r.name))].forEach(n=>fp.innerHTML+=`<option>${esc(n)}</option>`);
 const fs=document.getElementById("fSection");
 DATA.sections.forEach(s=>fs.innerHTML+=`<option value="${s.id}">${s.id}. ${esc(s.title)}</option>`);
-function filterPerson(n){fp.value=n;render();window.scrollTo({top:600,behavior:"smooth"});}
-function itemState(id){return state.items[id]||{status:"todo",owner:"",evidence:"",due:""};}
+function filterPerson(n){
+  // 再點同一人 = 取消篩選；點「只看此人」先清掉其他篩選，避免被搜尋/狀態/章節擋住看不到
+  const target=(fp.value===n)?"":n;
+  document.getElementById("q").value="";document.getElementById("fStatus").value="";fs.value="";
+  fp.value=target;render();
+  document.getElementById("filterStatus").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function clearFilters(){
+  document.getElementById("q").value="";document.getElementById("fStatus").value="";fs.value="";fp.value="";
+  render();document.getElementById("filterStatus").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function itemState(id){return state.items[id]||{status:"todo",owner:"",evidence:"",due:"",planned:""};}
 function render(){
  const q=document.getElementById("q").value.trim(),person=fp.value,st=document.getElementById("fStatus").value,sec=fs.value;
  document.getElementById("sections").innerHTML=DATA.sections.map(s=>{
@@ -124,17 +143,30 @@ function render(){
   if(!shown.length)return"";
   return `<section class="card"><h2>${s.id}. ${esc(s.title)}</h2><div class="bar"><i style="width:${pct}%"></i></div>
   <p class="meta">完成 ${done}／${all.length}（${pct}%）・閘門：${esc(s.gate)}</p>`+
-  shown.map(i=>{const v=itemState(i.id);return `<div class="item ${v.status==="done"?"done":""}">
+  shown.map(i=>{const v=itemState(i.id);return `<div class="item ${v.status==="done"?"done":""}" data-item="${i.id}">
    <label style="font-size:15px;color:var(--txt)"><input type="checkbox" ${v.status==="done"?"checked":""} onchange="setItem('${i.id}','status',this.checked?'done':'todo')">
    <b>${i.id}</b> ${esc(i.title)}</label>
-   <div class="meta">A 當責：${esc(role(i.a).label)}（${esc(role(i.a).name)}）・R 執行：${esc(role(i.r).label)}（${esc(role(i.r).name)}）</div>
+   <div class="meta">A 當責：${esc(role(i.a).label)}（${esc(role(i.a).name)}）・R 執行：${esc(role(i.r).label)}（${esc(role(i.r).name)}）${v.due||v.planned?`・目標日期：${esc(v.due||"未填")}・規劃時間：${esc(v.planned||"未填")}`:""}</div>
    <div class="grid">
     <label>狀態<select onchange="setItem('${i.id}','status',this.value)">
      ${[["todo","未開始"],["doing","進行中"],["done","完成"],["blocked","阻塞"],["na","不適用"]].map(([x,t])=>`<option value="${x}" ${v.status===x?"selected":""}>${t}</option>`).join("")}</select></label>
-    <label>負責人姓名<input value="${esc(v.owner)}" placeholder="${esc(role(i.r).name)}" onchange="setItem('${i.id}','owner',this.value)"></label>
-    <label>期限<input type="date" value="${esc(v.due)}" onchange="setItem('${i.id}','due',this.value)"></label>
-    <label>驗收證據<input value="${esc(v.evidence)}" placeholder="文件／連結／紀錄" onchange="setItem('${i.id}','evidence',this.value)"></label>
-   </div></div>`;}).join("")+"</section>";}).join("");
+    <label>負責人姓名<input class="f-owner" value="${esc(v.owner)}" placeholder="${esc(role(i.r).name)}" oninput="saveField('${i.id}','owner',this.value)" onchange="checkPlan('${i.id}',true)"></label>
+    <label>目標日期 <span class="req">＊必填</span><input class="f-due" type="date" value="${esc(v.due)}" oninput="saveField('${i.id}','due',this.value);this.classList.remove('invalid')"></label>
+    <label>規劃時間 <span class="req">＊必填</span><input class="f-planned" value="${esc(v.planned||"")}" placeholder="例：4 小時／3 天" oninput="saveField('${i.id}','planned',this.value);this.classList.remove('invalid')"></label>
+    <label>驗收證據<input value="${esc(v.evidence)}" placeholder="文件／連結／紀錄" oninput="saveField('${i.id}','evidence',this.value)"></label>
+   </div><div class="planMsg">負責人第一次填寫時，必須填「目標日期」與「規劃時間」，填好才能標記進行中／完成。</div></div>`;}).join("")+"</section>";}).join("");
+ const shownCount=document.querySelectorAll("#sections .item").length;
+ if(!shownCount)document.getElementById("sections").innerHTML='<div class="empty">目前篩選條件下沒有項目。請清除篩選或調整搜尋。</div>';
+ const stEl=document.getElementById("fStatus"),secName=sec?DATA.sections.find(s=>s.id===sec).title:"";
+ const parts=[];if(person)parts.push(`只看 <b>${esc(person)}</b>（A 當責或 R 執行）`);
+ if(q)parts.push(`搜尋「${esc(q)}」`);if(st)parts.push(`狀態：${esc(stEl.options[stEl.selectedIndex].text)}`);
+ if(sec)parts.push(`章節：${esc(sec)}. ${esc(secName)}`);
+ const box=document.getElementById("filterStatus");
+ box.className=parts.length?"show":"";box.id="filterStatus";
+ box.innerHTML=parts.length?`<span>目前篩選：${parts.join("・")}，共顯示 <b>${shownCount}</b>／${DATA.items.length} 項</span><button onclick="clearFilters()">清除篩選，顯示全部 ${DATA.items.length} 項</button>`:"";
+ document.querySelectorAll(".personBtn").forEach(b=>{
+   const on=person&&b.dataset.person===person;b.classList.toggle("active",!!on);
+   b.textContent=on?"取消只看此人":"只看此人";b.setAttribute("aria-pressed",on?"true":"false");});
  renderGates();
 }
 function renderGates(){
@@ -149,22 +181,53 @@ function renderGates(){
  const total=DATA.items.length,done=DATA.items.filter(i=>["done","na"].includes(itemState(i.id).status)).length;
  document.getElementById("overall").textContent=`總進度 ${done}／${total}（${Math.round(done/total*100)}%）`;
 }
-function setItem(id,k,v){state.items[id]={...itemState(id),[k]:v};save();render();}
-["q","fPerson","fStatus","fSection"].forEach(id=>document.getElementById(id).addEventListener("input",render));
+function saveField(id,k,v){state.items[id]={...itemState(id),[k]:v};save();}
+function checkPlan(id,fromOwner){
+  const v=itemState(id),missing=[];
+  if(!v.due)missing.push("目標日期");if(!(v.planned||"").trim())missing.push("規劃時間");
+  if(!missing.length)return true;
+  if(fromOwner&&!(v.owner||"").trim())return true; // 還沒填負責人不擋
+  render(); // 先還原勾選/狀態下拉
+  const box=document.querySelector(`[data-item="${id}"]`);
+  if(box){if(!v.due)box.querySelector(".f-due").classList.add("invalid");
+    if(!(v.planned||"").trim())box.querySelector(".f-planned").classList.add("invalid");
+    box.querySelector(".planMsg").classList.add("show");
+    box.scrollIntoView({behavior:"smooth",block:"center"});}
+  alert(`${id} 尚未填「${missing.join("」與「")}」。\n負責人第一次填寫時必須填目標日期與規劃時間，填好才能標記進行中／完成。`);
+  return false;
+}
+function setItem(id,k,v){
+  if(k==="status"&&(v==="doing"||v==="done")&&!checkPlan(id,false))return;
+  state.items[id]={...itemState(id),[k]:v};save();render();
+}
+["q","fPerson","fStatus","fSection"].forEach(id=>{const el=document.getElementById(id);
+  el.addEventListener("input",render);el.addEventListener("change",render);});
 document.getElementById("questions").innerHTML=DATA.questions.map(x=>
- `<label>${x.id} ${esc(x.label)}<input style="width:100%" value="${esc(state.answers[x.id]??x.preset)}" onchange="state.answers['${x.id}']=this.value;save()"></label>`).join("");
+ `<label>${x.id} ${esc(x.label)}<input style="width:100%" value="${esc(state.answers[x.id]??x.preset)}" oninput="state.answers['${x.id}']=this.value;save()"></label>`).join("");
 document.getElementById("signs").innerHTML=["吳總經理（老闆／數位行銷簽核）","廖副總（技術／法遵）","欣燁（營運／客服當責）","建洲（金流／上架）"].map((n,i)=>
- `<label>${n}<input style="width:100%" placeholder="簽名／日期" value="${esc(state.answers["sign"+i]||"")}" onchange="state.answers['sign${i}']=this.value;save()"></label>`).join("");
+ `<label>${n}<input style="width:100%" placeholder="簽名／日期" value="${esc(state.answers["sign"+i]||"")}" oninput="state.answers['sign${i}']=this.value;save()"></label>`).join("");
 function summary(){
  const lines=["鑫鬥陣試營運當責平台｜進度摘要"];
  DATA.sections.forEach(s=>{const a=DATA.items.filter(i=>i.section===s.id);
   lines.push(`${s.id}. ${s.title}：${a.filter(i=>["done","na"].includes(itemState(i.id).status)).length}／${a.length}`);});
  DATA.questions.forEach(x=>lines.push(`${x.id} ${x.label}：${state.answers[x.id]??x.preset??""}`));
+ const planned=DATA.items.filter(i=>{const v=itemState(i.id);
+   return v.status!=="todo"||v.owner||v.due||v.planned||v.evidence;});
+ if(planned.length){lines.push("","項目規劃（負責人／目標日期／規劃時間／狀態）：");
+  const stTxt={todo:"未開始",doing:"進行中",done:"完成",blocked:"阻塞",na:"不適用"};
+  planned.forEach(i=>{const v=itemState(i.id);
+   lines.push(`${i.id} ${i.title}｜負責人：${v.owner||role(i.r).name}｜目標日期：${v.due||"未填"}｜規劃時間：${v.planned||"未填"}｜狀態：${stTxt[v.status]}${v.evidence?"｜證據："+v.evidence:""}`);});}
  return lines.join("\n");}
-document.getElementById("copyBtn").onclick=async()=>{await navigator.clipboard.writeText(summary());alert("已複製進度摘要");};
+document.getElementById("copyBtn").onclick=async()=>{
+ const txt=summary();
+ try{await navigator.clipboard.writeText(txt);}
+ catch(e){const t=document.createElement("textarea");t.value=txt;document.body.appendChild(t);
+   t.select();document.execCommand("copy");t.remove();}
+ alert("已複製進度摘要（含目標日期與規劃時間）");};
 document.getElementById("dlBtn").onclick=()=>{const a=document.createElement("a");
- a.href=URL.createObjectURL(new Blob([JSON.stringify({summary:summary(),state},null,2)],{type:"application/json"}));
- a.download="xindouzhen-checklist-progress.json";a.click();};
+ const url=URL.createObjectURL(new Blob([JSON.stringify({summary:summary(),state},null,2)],{type:"application/json"}));
+ a.href=url;a.download="xindouzhen-checklist-progress.json";document.body.appendChild(a);a.click();
+ a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 document.getElementById("resetBtn").onclick=()=>{if(confirm("確定重置全部進度？")){state={items:{},answers:{}};save();location.reload();}};
 render();
 </script></body></html>
