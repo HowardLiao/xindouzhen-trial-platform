@@ -156,7 +156,7 @@ details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 <section class="card" data-sheet="war"><h2>Go／No-Go 閘門</h2><div id="warGates" class="gates"></div></section>
 <section class="card" data-sheet="wbs"><h2>卡點清單</h2><div id="blockers" class="meta">—</div></section>
 <section class="card" data-sheet="wbs"><h2>時程與里程碑</h2>
-<p class="meta">基準：2027 年 1 月底前開始試營運（建議 T0 = 2027-01-29 週五，避開 01-31 週日）、2027-04-01 正式上線。完整個人及全部 WBS 見 <a href="WBS.md">WBS.md</a>。</p>
+<p class="meta">基準：2027 年 1 月底前開始試營運（建議 T0 = 2027-01-29 週五，避開 01-31 週日）、2027-04-01 正式上線。</p>
 <div class="gates">
 <div class="gate"><b>M0 決策凍結</b><br><span class="meta">2027-01-07</span></div>
 <div class="gate"><b>M1 法遵帳號</b><br><span class="meta">2027-01-15</span></div>
