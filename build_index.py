@@ -61,15 +61,15 @@ html = r"""<!DOCTYPE html>
 h1{font-size:17px;font-weight:600;margin:0;letter-spacing:.02em}.sub{color:var(--mut);font-size:12px;margin:0}
 .spacer{flex:1}.btn{background:var(--acc);color:#fff;border:1px solid var(--acc);border-radius:6px;padding:7px 12px;cursor:pointer;font-size:13px;font-weight:500}
 .btn.ghost{background:#fff;color:var(--txt);border-color:var(--line)}.btn:hover{opacity:.85}
-.layout{max-width:1280px;margin:auto;display:grid;grid-template-columns:232px 1fr;gap:16px;padding:16px;align-items:start}
+.layout{max-width:1120px;margin:auto;display:grid;grid-template-columns:232px 1fr;gap:16px;padding:16px;align-items:start}
 aside{position:sticky;top:68px;display:flex;flex-direction:column;gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.card h2{font-size:14px;font-weight:600;margin:0 0 10px}
+.card h2{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--mut);margin:0 0 10px}
 .nav{display:flex;flex-direction:column;gap:2px}
 .nav button{display:flex;justify-content:space-between;gap:8px;text-align:left;background:none;border:0;border-radius:6px;padding:7px 9px;cursor:pointer;font-size:13px;color:var(--txt)}
 .nav button:hover{background:var(--soft)}.nav button.active{background:var(--acc);color:#fff}
 .nav .cnt{color:var(--mut);font-size:12px}.nav button.active .cnt{color:#d4d4d8}
-main{display:flex;flex-direction:column;gap:12px;min-width:0}
+main{display:flex;flex-direction:column;gap:10px;min-width:0}
 .gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
 .gate{border:1px solid var(--line);border-radius:var(--radius);padding:10px}
 .gate b{font-size:13px}.dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--warn);margin-right:6px}
@@ -108,7 +108,7 @@ details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 @media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static}.nav{flex-direction:row;flex-wrap:wrap}.toolbar{top:57px}.sub{display:none}}
 </style></head><body>
 <header class="topbar"><div class="topbar-in">
-<img class="company-logo" alt="HZ 公司 Logo" src="__HZ__" title="回首頁" style="cursor:pointer" onclick="showSheet('overview')">
+<img class="company-logo" alt="HZ 公司 Logo" src="__HZ__" title="回首頁" style="cursor:pointer" onclick="showSheet('wbs')">
 <img class="game-logo" alt="鬥陣聯盟 遊戲 Logo" src="__GAME__">
 <div><h1>鑫鬥陣試營運當責平台</h1><p class="sub">棋牌線上平台試營運檢核表・誰當責、誰執行、誰備援</p></div>
 <div class="spacer"></div><span id="overall" class="badge dark"></span><button class="btn" id="loginBtn" onclick="openLogin()">登入</button><button class="btn ghost" onclick="doLogout()">登出</button>
@@ -127,11 +127,6 @@ details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 <div class="layout">
 <aside>
 <section class="card"><h2>章節</h2><nav class="nav" id="sideNav"></nav></section>
-<details class="card redline"><summary>法遵紅線</summary><ul>
-<li>娛樂定位；點數不可兌現、不可轉讓，禁止私下交易與幣商回收。</li>
-<li>代理／推廣伙伴不以玩家輸贏抽成，不經手現金兌換。</li>
-<li>玩家溝通管道建站外不等於免責：官方經營仍須版規、巡查、刪文停權並留紀錄。</li>
-<li>未滿18歲不得參與；行銷名單已退訂者永久排除。</li></ul></details>
 </aside>
 <main>
 <section class="card" style="padding:8px 12px"><div class="kpibar">
@@ -139,9 +134,9 @@ details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 <span class="kpi">正式上線 <b>2027-04-01</b> <span id="cdLaunch">—</span></span>
 </div></section>
 <nav id="sheetTabs" style="display:flex;gap:4px;flex-wrap:wrap;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:4px">
-<button data-tab="overview" onclick="showSheet('overview')">戰情總覽</button>
-<button data-tab="checklist" onclick="showSheet('checklist')">當責檢核表</button>
 <button data-tab="wbs" onclick="showSheet('wbs')">WBS</button>
+<button data-tab="overview" onclick="showSheet('wbs')">戰情總覽</button>
+<button data-tab="checklist" onclick="showSheet('checklist')">當責檢核表</button>
 <button data-tab="gov" onclick="showSheet('gov')">治理與簽核</button>
 </nav>
 <style>#sheetTabs button{flex:1;border:0;background:transparent;border-radius:7px;padding:8px 12px;cursor:pointer;font-size:14px;font-weight:500;color:var(--mut)}#sheetTabs button.active{background:#fff;color:var(--txt);box-shadow:0 1px 3px rgba(0,0,0,.12)}</style>
@@ -360,7 +355,7 @@ function showSheet(name){
  document.querySelector(".layout").style.gridTemplateColumns=name==="checklist"?"":"1fr";
  window.scrollTo({top:0,behavior:"smooth"});
 }
-showSheet("overview");renderLog();
+showSheet("wbs");renderLog();
 render();
 </script></body></html>
 """
