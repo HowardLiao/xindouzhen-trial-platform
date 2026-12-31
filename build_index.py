@@ -106,7 +106,10 @@ input.invalid{border-color:var(--bad);outline:2px solid #fecaca}
 .redline{border-left:3px solid var(--bad)}.redline ul{margin:0;padding-left:18px;color:#3f3f46}
 details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 @media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static}.nav{flex-direction:row;flex-wrap:wrap}.toolbar{top:57px}.sub{display:none}}
-</style></head><body>
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/frappe-gantt@0.6.1/dist/frappe-gantt.css">
+<script src="https://cdn.jsdelivr.net/npm/frappe-gantt@0.6.1/dist/frappe-gantt.umd.js"></script>
+</head><body>
 <header class="topbar"><div class="topbar-in">
 <img class="company-logo" alt="HZ 公司 Logo" src="__HZ__" title="回首頁" style="cursor:pointer" onclick="showSheet('wbs')">
 <img class="game-logo" alt="鬥陣聯盟 遊戲 Logo" src="__GAME__">
@@ -157,7 +160,10 @@ details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 </div></section>
 <div data-sheet="wbs" style="display:flex;gap:6px;align-items:center"><span class="meta">WBS 字體</span><button class="btn ghost" onclick="wbsZoom(-1)">A−</button><button class="btn ghost" onclick="wbsZoom(1)">A＋ 放大</button><span class="meta">甘特圖</span><button class="btn ghost" onclick="ganttZoom(-400)">− 縮小</button><button class="btn ghost" onclick="ganttZoom(400)">＋ 拉開</button><input type="range" min="900" max="4000" value="1600" style="flex:1;min-width:140px" oninput="ganttW=+this.value;const g=document.getElementById('gantt');if(g)g.style.minWidth=ganttW+'px'" aria-label="甘特圖拉寬"></div>
 <section class="card" data-sheet="wbs"><h2>例假日（已排除，不排工作）</h2><p style="margin:0;line-height:1.9">元旦 1/1（五）｜春節 2/4（四）–2/10（三）共 7 天｜228 補假 3/1（一）｜清明補假 4/5（一）–4/6（二）｜每週六、日<br><span class="meta">春節與清明期間僅值班陪跑。</span></p></section>
-<section class="card" data-sheet="wbs"><h2>WBS 時間表（甘特圖）</h2><div style="overflow-x:auto">__GANTT__</div><p class="meta">灰色帶＝例假日（春節 2/4–2/10、228 補假 3/1、清明 4/5–4/6）；紅線＝試營運 1/29、正式上線 4/1。</p></section>
+<section class="card" data-sheet="wbs"><h2>WBS 時間表（Frappe Gantt）</h2>
+<div style="display:flex;gap:6px;margin-bottom:8px"><button class="btn ghost" onclick="ganttView('Day')">日</button><button class="btn ghost" onclick="ganttView('Week')">週</button><button class="btn ghost" onclick="ganttView('Month')">月</button></div>
+<div style="overflow-x:auto"><svg id="frappeGantt"></svg></div>
+<p class="meta">例假日：春節 2/4–2/10、228 補假 3/1、清明 4/5–4/6（不排工作）；試營運 1/29、正式上線 4/1。</p></section>
 <section class="card" data-sheet="wbs"><h2>全部 WBS</h2><div style="overflow-x:auto">__WBS_TABLE__</div></section>
 <section class="card" data-sheet="wbs"><h2>個人 WBS</h2>__WBS_PERSONAL__</section>
 <section class="card" data-sheet="overview"><h2>Go／No-Go 閘門</h2><div id="gates" class="gates"></div></section>
@@ -333,6 +339,12 @@ function countdown(id,date){const el=document.getElementById(id);if(!el)return;
   el.textContent=n>0?`倒數 ${n} 個工作天 ${h}:${m}:${sec}`:"就是今天";};
  tick();setInterval(tick,1000);}
 countdown("cdTrial","2027-01-29");countdown("cdLaunch","2027-04-01");
+let frappeGantt=null;
+function initGantt(){if(frappeGantt||typeof Gantt==="undefined")return;
+ frappeGantt=new Gantt("#frappeGantt",__GANTT_TASKS__,{view_mode:"Week",language:"zh",bar_height:22,padding:14,
+  custom_popup_html:t=>`<div style="padding:8px 10px;font-size:13px"><b>${t.name}</b><br>${t._start.toISOString().slice(0,10)} – ${t._end.toISOString().slice(0,10)}</div>`});}
+function ganttView(m){initGantt();if(frappeGantt)frappeGantt.change_view_mode(m);}
+initGantt();
 
 function openLogin(){document.getElementById("loginScreen").style.display="flex";}
 function closeLogin(){document.getElementById("loginScreen").style.display="none";}
@@ -390,7 +402,13 @@ for _r in rows[11:]:
     _a=_dt.date(2027,int(_c[4][:2]),int(_c[4][3:]));_b=_dt.date(2027,int(_c[5][:2]),int(_c[5][3:]))
     _g.append(f'<div style="display:flex;align-items:center;gap:8px;padding:3px 0;position:relative;z-index:1;border-bottom:1px solid #f4f4f5"><span style="width:340px;flex:none;line-height:1.35">{_c[0]} {_c[1]}（{_c[2]}）</span><span style="flex:1;position:relative;height:14px"><span style="position:absolute;left:{_pct(_a)}%;width:{max((_b-_a).days+1,1)/_span*100}%;height:14px;border-radius:3px;background:#18181b"></span></span><span style="width:130px;flex:none;color:var(--mut)">{_c[4]}–{_c[5]}・{_c[6]}天</span></div>')
 _g.append("</div>")
-html=html.replace("__GANTT__","".join(_g))
+_tasks=[]
+for _r in rows[11:]:
+    _c=[x.strip() for x in _r.strip("|").split("|")]
+    if len(_c)<7 or not _c[4][:2].isdigit(): continue
+    _tasks.append({"id":"t"+_c[0].replace(".","_"),"name":f"{_c[0]} {_c[1]}（{_c[2]}）","start":f"2027-{_c[4]}","end":f"2027-{_c[5]}","progress":0})
+import json as _json
+html=html.replace("__GANTT_TASKS__",_json.dumps(_tasks,ensure_ascii=False))
 html=html.replace("__WBS_TABLE__",tbl(rows[10:]))
 pers=wbs.split("## 個人 WBS")[1].split("## ")[0]
 ph=[]
