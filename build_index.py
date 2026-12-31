@@ -138,12 +138,11 @@ details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 </div></section>
 <nav id="sheetTabs" style="display:flex;gap:4px;flex-wrap:wrap;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:4px">
 <button data-tab="wbs" onclick="showSheet('wbs')">WBS</button>
-<button data-tab="overview" onclick="showSheet('wbs')">戰情總覽</button>
 <button data-tab="checklist" onclick="showSheet('checklist')">當責檢核表</button>
 <button data-tab="gov" onclick="showSheet('gov')">治理與簽核</button>
 </nav>
 <style>#sheetTabs button{flex:1;border:0;background:transparent;border-radius:7px;padding:8px 12px;cursor:pointer;font-size:14px;font-weight:500;color:var(--mut)}#sheetTabs button.active{background:#fff;color:var(--txt);box-shadow:0 1px 3px rgba(0,0,0,.12)}</style>
-<section class="card" data-sheet="overview"><h2>卡點清單</h2><div id="blockers" class="meta">—</div></section>
+<section class="card" data-sheet="wbs"><h2>卡點清單</h2><div id="blockers" class="meta">—</div></section>
 <section class="card" data-sheet="wbs"><h2>時程與里程碑</h2>
 <p class="meta">基準：2027 年 1 月底前開始試營運（建議 T0 = 2027-01-29 週五，避開 01-31 週日）、2027-04-01 正式上線。完整個人及全部 WBS 見 <a href="WBS.md">WBS.md</a>。</p>
 <div class="gates">
@@ -164,7 +163,7 @@ details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 <p class="meta">例假日已排除：元旦 1/1、春節 2/4–2/10、228 補假 3/1、清明 4/5–4/6、每週六日。試營運 1/29、正式上線 4/1。</p></section>
 <section class="card" data-sheet="wbs"><h2>全部 WBS</h2><div style="overflow-x:auto">__WBS_TABLE__</div></section>
 <section class="card" data-sheet="wbs"><h2>個人 WBS</h2>__WBS_PERSONAL__</section>
-<section class="card" data-sheet="overview"><h2>Go／No-Go 閘門</h2><div id="gates" class="gates"></div></section>
+<section class="card" data-sheet="wbs"><h2>Go／No-Go 閘門</h2><div id="gates" class="gates"></div></section>
 <section class="card" data-sheet="gov"><h2>人員切分</h2><div id="people" class="people"></div></section>
 <div class="toolbar" data-sheet="checklist">
 <input id="q" type="search" placeholder="搜尋檢核項目…" style="flex:2;min-width:170px">
