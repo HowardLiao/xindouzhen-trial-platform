@@ -273,12 +273,13 @@ document.getElementById("dlBtn").onclick=()=>{const a=document.createElement("a"
 document.getElementById("resetBtn").onclick=()=>{if(confirm("確定重置全部進度？")){state={items:{},answers:{}};save();location.reload();}};
 function showIAM(){document.getElementById("q").value="IAM";fp.value="";document.getElementById("fStatus").value="";fs.value="";render();
  document.getElementById("filterStatus").scrollIntoView({behavior:"smooth",block:"start"});}
+const HOLIDAYS=new Set(["2027-01-01","2027-02-04","2027-02-05","2027-02-08","2027-02-09","2027-02-10","2027-03-01","2027-04-05","2027-04-06"]);
+function workdaysTo(date){const t=new Date(date+"T00:00:00+08:00");let d=new Date();d=new Date(d.getFullYear(),d.getMonth(),d.getDate());let n=0;
+ while(d<t){d.setDate(d.getDate()+1);const wd=d.getDay();const key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  if(wd!==0&&wd!==6&&!HOLIDAYS.has(key))n++;}return n;}
 function countdown(id,date){const el=document.getElementById(id);if(!el)return;
- const tick=()=>{let diff=new Date(date+"T09:00:00+08:00")-new Date();
-  if(diff<=0){el.textContent="已到期";return;}
-  const d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,sec=Math.floor(diff/1e3)%60;
-  el.textContent=`倒數 ${d} 天 ${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(sec).padStart(2,"0")}`;};
- tick();setInterval(tick,1000);}
+ const tick=()=>{const n=workdaysTo(date);el.textContent=n>0?`倒數 ${n} 個工作天`:"就是今天";};
+ tick();setInterval(tick,60000);}
 countdown("cdTrial","2027-01-29");countdown("cdLaunch","2027-04-01");
 
 function openLogin(){document.getElementById("loginScreen").style.display="flex";}
