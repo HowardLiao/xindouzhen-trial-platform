@@ -33,7 +33,7 @@ S = [
 ]
 questions = [
  ("Q1","客服當責者人選","欣燁（備援晉杰）"),("Q2","鑫鬥陣角色／人數／窗口","窗口欣燁（備援晉杰）；人數待填"),
- ("Q3","試營運起日（T0）",""),("Q4","第一期是否收費／測試點數",""),("Q5","試營運企劃書交付日",""),
+ ("Q3","試營運起日（T0）","2027-01-29（五）建議，1月底前；正式上線2027-04-01"),("Q4","第一期是否收費／測試點數",""),("Q5","試營運企劃書交付日",""),
  ("Q6","先送金幣額度、效期與條件",""),("Q7","舊客戶名單來源位置與授權",""),("Q8","名單發送通道、每日上限、暫停門檻",""),
  ("Q9","上架地區與年齡政策",""),("Q10","App內是否販售點數與定價",""),("Q11","Apple／Google組織帳號與D-U-N-S現況",""),
  ("Q12","App形態與簽章保管方式",""),("Q13","地推地點、人力與預算",""),("Q14","數位行銷企劃案吳總簽核時程",""),
@@ -122,6 +122,20 @@ details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 <li>未滿18歲不得參與；行銷名單已退訂者永久排除。</li></ul></details>
 </aside>
 <main>
+<section class="card"><h2>時程與 WBS</h2>
+<p class="meta">基準：2027 年 1 月底前開始試營運（建議 T0 = 2027-01-29 週五，避開 01-31 週日）、2027-04-01 正式上線。完整個人及全部 WBS 見 <a href="WBS.md">WBS.md</a>。</p>
+<div class="gates">
+<div class="gate"><b>M0 決策凍結</b><br><span class="meta">2027-01-07</span></div>
+<div class="gate"><b>M1 法遵帳號</b><br><span class="meta">2027-01-15</span></div>
+<div class="gate"><b>M2 產品凍結</b><br><span class="meta">2027-01-22</span></div>
+<div class="gate"><b>M3 培訓考核</b><br><span class="meta">2027-01-28</span></div>
+<div class="gate"><b>M4 試營運 T0</b><br><span class="meta">2027-01-29</span></div>
+<div class="gate"><b>M5 試營運穩定</b><br><span class="meta">2027-02-28</span></div>
+<div class="gate"><b>M6 名單發送</b><br><span class="meta">2027-03-01 起</span></div>
+<div class="gate"><b>M7 雙平台核准</b><br><span class="meta">2027-03-25</span></div>
+<div class="gate"><b>M8 正式上線</b><br><span class="meta">2027-04-01</span></div>
+<div class="gate"><b>M9 陪跑結束</b><br><span class="meta">2027-04-14</span></div>
+</div></section>
 <section class="card"><h2>Go／No-Go 閘門</h2><div id="gates" class="gates"></div></section>
 <section class="card"><h2>人員切分</h2><div id="people" class="people"></div></section>
 <div class="toolbar">
