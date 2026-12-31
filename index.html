@@ -71,6 +71,12 @@ details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 <li>未滿18歲不得參與；行銷名單已退訂者永久排除。</li></ul></details>
 </aside>
 <main>
+<section class="card" style="border:2px solid var(--acc)"><h2>目標</h2>
+<div class="gates">
+<div class="gate"><b>試營運啟動</b><br><span class="meta">2027-01-29（五）・1 月底前</span><div id="cdTrial" style="font-size:22px;font-weight:700;margin-top:6px">—</div></div>
+<div class="gate"><b>正式上線</b><br><span class="meta">2027-04-01（四）</span><div id="cdLaunch" style="font-size:22px;font-weight:700;margin-top:6px">—</div></div>
+<div class="gate"><b>登入 IAM 認證</b><br><span class="meta">所有登入者一律用盛欣 Gmail（Google Workspace <b>@shengxingamers.com</b>）做 IAM／SSO 認證，如 Howard liao.howard@shengxingamers.com；個人 Gmail 拒絕、強制 MFA、依角色群組 RBAC。</span><br><button class="btn ghost" style="margin-top:8px" onclick="showIAM()">查看 IAM 檢核項 D13–D17</button></div>
+</div></section>
 <section class="card"><h2>時程與 WBS</h2>
 <p class="meta">基準：2027 年 1 月底前開始試營運（建議 T0 = 2027-01-29 週五，避開 01-31 週日）、2027-04-01 正式上線。完整個人及全部 WBS 見 <a href="WBS.md">WBS.md</a>。</p>
 <div class="gates">
@@ -236,5 +242,14 @@ document.getElementById("dlBtn").onclick=()=>{const a=document.createElement("a"
  a.href=url;a.download="xindouzhen-checklist-progress.json";document.body.appendChild(a);a.click();
  a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 document.getElementById("resetBtn").onclick=()=>{if(confirm("確定重置全部進度？")){state={items:{},answers:{}};save();location.reload();}};
+function showIAM(){document.getElementById("q").value="IAM";fp.value="";document.getElementById("fStatus").value="";fs.value="";render();
+ document.getElementById("filterStatus").scrollIntoView({behavior:"smooth",block:"start"});}
+function countdown(id,date){const el=document.getElementById(id);if(!el)return;
+ const tick=()=>{let diff=new Date(date+"T09:00:00+08:00")-new Date();
+  if(diff<=0){el.textContent="已到期";return;}
+  const d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,sec=Math.floor(diff/1e3)%60;
+  el.textContent=`倒數 ${d} 天 ${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(sec).padStart(2,"0")}`;};
+ tick();setInterval(tick,1000);}
+countdown("cdTrial","2027-01-29");countdown("cdLaunch","2027-04-01");
 render();
 </script></body></html>
