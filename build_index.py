@@ -155,7 +155,7 @@ details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 <div class="gate"><b>M8 正式上線</b><br><span class="meta">2027-04-01</span></div>
 <div class="gate"><b>M9 陪跑結束</b><br><span class="meta">2027-04-14</span></div>
 </div></section>
-<div data-sheet="wbs" style="display:flex;gap:6px;align-items:center"><span class="meta">WBS 字體</span><button class="btn ghost" onclick="wbsZoom(-1)">A−</button><button class="btn ghost" onclick="wbsZoom(1)">A＋ 放大</button></div>
+<div data-sheet="wbs" style="display:flex;gap:6px;align-items:center"><span class="meta">WBS 字體</span><button class="btn ghost" onclick="wbsZoom(-1)">A−</button><button class="btn ghost" onclick="wbsZoom(1)">A＋ 放大</button><span class="meta">甘特圖</span><button class="btn ghost" onclick="ganttZoom(-400)">− 縮小</button><button class="btn ghost" onclick="ganttZoom(400)">＋ 拉開</button></div>
 <section class="card" data-sheet="wbs"><h2>例假日（已排除，不排工作）</h2><p style="margin:0;line-height:1.9">元旦 1/1（五）｜春節 2/4（四）–2/10（三）共 7 天｜228 補假 3/1（一）｜清明補假 4/5（一）–4/6（二）｜每週六、日<br><span class="meta">以上日期全部排除：WBS 起訖、工作天數、頂部倒數同一口徑；春節與清明期間僅值班陪跑。</span></p></section>
 <section class="card" data-sheet="wbs"><h2>WBS 時間表（甘特圖）</h2><div style="overflow-x:auto">__GANTT__</div><p class="meta">灰色帶＝例假日（春節 2/4–2/10、228 補假 3/1、清明 4/5–4/6）；紅線＝試營運 1/29、正式上線 4/1。</p></section>
 <section class="card" data-sheet="wbs"><h2>全部 WBS</h2><div style="overflow-x:auto">__WBS_TABLE__</div></section>
@@ -349,6 +349,7 @@ if(!state.answers.loginUser){document.getElementById("loginScreen").style.displa
 function doLogout(){delete state.answers.loginUser;save();updateLoginBtn();document.getElementById("loginScreen").style.display="flex";}
 
 let wbsFont=14;function wbsZoom(d){wbsFont=Math.min(20,Math.max(12,wbsFont+d));document.querySelectorAll('[data-sheet="wbs"] table,[data-sheet="wbs"] td,[data-sheet="wbs"] th').forEach(e=>e.style.fontSize=wbsFont+"px");}
+let ganttW=1600;function ganttZoom(d){ganttW=Math.min(4000,Math.max(900,ganttW+d));const g=document.getElementById('gantt');if(g)g.style.minWidth=ganttW+'px';}
 function showSheet(name){
  document.querySelectorAll("[data-sheet]").forEach(el=>{el.style.display=el.dataset.sheet===name?"":"none";});
  document.querySelectorAll("#sheetTabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
@@ -374,14 +375,18 @@ def tbl(rs):
 import datetime as _dt
 _t0,_t1=_dt.date(2027,1,4),_dt.date(2027,4,14);_span=(_t1-_t0).days
 def _pct(d): return round((d-_t0).days/_span*100,2)
-_g=['<div style="min-width:760px;font-size:13px">']
+_g=['<div id="gantt" style="min-width:1600px;font-size:13px">']
+_g.append('<div style="display:flex;gap:8px;color:var(--mut);font-size:12px;padding:2px 0"><span style="width:340px;flex:none">工作包（負責人）</span><span style="flex:1;position:relative;height:16px">')
+for _m,_lab in [(_dt.date(2027,1,4),"1月"),(_dt.date(2027,2,1),"2月"),(_dt.date(2027,3,1),"3月"),(_dt.date(2027,4,1),"4月")]:
+    _g.append(f'<span style="position:absolute;left:{_pct(_m)}%">{_lab}</span>')
+_g.append('</span><span style="width:130px;flex:none">起–訖・工作天</span></div>')
 for _a,_b,_c in [(_dt.date(2027,2,4),_dt.date(2027,2,10),"#e4e4e7"),(_dt.date(2027,3,1),_dt.date(2027,3,1),"#e4e4e7"),(_dt.date(2027,4,5),_dt.date(2027,4,6),"#e4e4e7")]:
-    _g.append(f'<div style="position:relative;height:0"><div style="position:absolute;left:calc(238px + (100% - 238px)*{_pct(_a)/100});width:calc((100% - 238px)*{(_b-_a).days+1}/{_span});top:0;height:999px;background:{_c};opacity:.55;z-index:0"></div></div>')
+    _g.append(f'<div style="position:relative;height:0"><div style="position:absolute;left:calc(348px + (100% - 486px)*{_pct(_a)/100});width:calc((100% - 486px)*{(_b-_a).days+1}/{_span});top:0;height:1400px;background:{_c};opacity:.55;z-index:0"></div></div>')
 for _r in rows[11:]:
     _c=[x.strip() for x in _r.strip("|").split("|")]
     if len(_c)<7 or not _c[4][:2].isdigit(): continue
     _a=_dt.date(2027,int(_c[4][:2]),int(_c[4][3:]));_b=_dt.date(2027,int(_c[5][:2]),int(_c[5][3:]))
-    _g.append(f'<div style="display:flex;align-items:center;gap:8px;padding:1.5px 0;position:relative;z-index:1"><span style="width:230px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{_c[0]} {_c[1]}（{_c[2]}）</span><span style="flex:1;position:relative;height:12px"><span style="position:absolute;left:{_pct(_a)}%;width:{max((_b-_a).days+1,1)/_span*100}%;height:12px;border-radius:3px;background:#18181b"></span></span><span style="width:118px;flex:none;color:var(--mut)">{_c[4]}–{_c[5]}・{_c[6]}天</span></div>')
+    _g.append(f'<div style="display:flex;align-items:center;gap:8px;padding:3px 0;position:relative;z-index:1;border-bottom:1px solid #f4f4f5"><span style="width:340px;flex:none;line-height:1.35">{_c[0]} {_c[1]}（{_c[2]}）</span><span style="flex:1;position:relative;height:14px"><span style="position:absolute;left:{_pct(_a)}%;width:{max((_b-_a).days+1,1)/_span*100}%;height:14px;border-radius:3px;background:#18181b"></span></span><span style="width:130px;flex:none;color:var(--mut)">{_c[4]}–{_c[5]}・{_c[6]}天</span></div>')
 _g.append("</div>")
 html=html.replace("__GANTT__","".join(_g))
 html=html.replace("__WBS_TABLE__",tbl(rows[10:]))
