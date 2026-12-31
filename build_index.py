@@ -28,7 +28,7 @@ S = [
 ("K","iOS／Android 雙平台上架","雙平台上架",["上架負責人定版：建洲（備援Howard）|boss|store","Apple Developer組織帳號核准|store|admin","Google Play開發者組織帳號核准與封閉測試要求|store|admin","模擬棋牌定位申報與年齡分級正確|store|legal","台灣遊戲分級登錄與警語|legal|store","隱私標籤（Apple）／Data safety（Google）與實際一致|store|tech","帳號刪除功能App內可完成|product|tech","商店文案、截圖、描述紅線核對|marketing|legal","TestFlight／Play封閉測試給內部與鑫鬥陣演練|store|partnerLead","送審時程預留退件修改，不壓試營運當週|store|ops","Store Release Gate：雙平台正式版核准才公開與大量發送|boss|store","強制更新、發布暫停、版本回退機制|tech|store"]),
 ("L","簽核與演練","值班",["Go／No-Go四方簽核：吳總經理、Howard、欣燁、建洲|boss|admin","演練S1斷線掉局與牌局恢復|tech|cs","演練S2結算爭議查核與回覆|risk|csLead","演練S3儲值未入帳補單|finance|cs","演練S4封號申訴與解封核准|risk|csLead","演練S5疑似串通通報升級|risk|partner","演練S6舊客戶要求停止接收／質疑資料來源|csLead|legal","演練S7商店退件修改與重新送審|store|tech"]),
 ("M","鑫鬥陣執行事項（8項）","人與培訓",["M1名片設計定版（QR只連官方管道）|ops|partnerLead","M1名片印製數量與發放紀錄|admin|partner","M2試營運企劃書交付（鑫鬥陣提出）|boss|partnerLead","M2先送金幣機制：額度、條件、到期、防刷幣、不可兌現|product|partnerLead","M2留存量測：D1／D7、首局完成、回訪誘因|ops|marketing","M3原歡樂城玩家清單分批找回（試營運後）|marketing|partner","M3原歡樂城代理清單分開，合法推廣定義先定案|legal|partnerLead","M4詢問鑫鬥陣：地推工作清單（地點、人力、物料）|ops|partnerLead","M4地推排程、預算、KPI與紅線核准|boss|partner","M5數位行銷企劃案交付|marketing|partnerLead","M5數位行銷企劃案請吳總簽核，未簽核不投放|boss|marketing","M6一般玩家排行榜規格（週／月榜、重置）|product|tech","M6排行榜隱私opt-out與防刷榜獎勵規則|risk|product","M7玩家溝通管道建站外（LINE社群／FB社團／Discord擇一）|csLead|partner","M7站外版規與管理員排班：站外不免責、禁私下交易招攬|csLead|cs","M8 App／Android儲值後開始玩：入帳確認→教學→快速配桌第一局|product|cs"]),
-("N","負荷與備援","人與培訓",["欣燁6主責負荷過重：拆分或加備援計畫|boss|ops","客服當責與執行分離複核（欣燁當責、晉杰執行）|csLead|cs","鑫鬥陣窗口與伙伴自核拆分（考核非本人判定）|partnerLead|csLead","建洲3主責＋4備援：金流對帳與上架發布複核分離|finance|store","Howard法遵、柏凱技術（備援元翔、崇緯）、元翔風控：外部律師意見背書|legal|legal","每角色備援人員填齊並完成交接清單|admin|ops"]),
+("N","分工與備援","人與培訓",["欣燁6主責分工確認與備援安排|boss|ops","客服當責與執行分離複核（欣燁當責、晉杰執行）|csLead|cs","鑫鬥陣窗口與伙伴自核拆分（考核非本人判定）|partnerLead|csLead","建洲金流對帳與上架發布複核分離|finance|store","Howard法遵、柏凱技術（備援元翔、崇緯）、元翔風控：外部律師意見背書|legal|legal","每角色備援人員填齊並完成交接清單|admin|ops"]),
 ("O","Gemini第二意見閘門（Top 5＋盲點）","法遵",["Top1 雙平台企業組織帳號核准（D-U-N-S＋棋牌上架合規審查）|store|admin","Top2 舊名單個資來源法律意見書：合法受讓鏈確認，不合規名單銷毀|boss|legal","Top3 封死桌內轉幣：全面隨機配桌、禁私密房轉幣|risk|tech","Top3 實名手機驗證＋設備限制防刷（防模擬器/多開/腳本農幣）|risk|tech","Top4 IAP串接＋儲值失敗補單＋每日對帳與退款演練|finance|csLead","Top5 客服單一渠道與公關應變SOP（禁回答變現問題）|csLead|cs","盲點 送金幣綁定豆：不可轉移、設效期、不參與兌獎|product|tech","盲點 排行榜去金幣化：只排勝局/成就，獎勵僅稱號頭像框|product|risk","盲點 代理改推廣員Affiliate：只算安裝固定費、簽防幣商切結|legal|partnerLead","盲點 站外開放社群首期禁止決策：只留1對1客服＋LINE OA單向公告|boss|csLead","盲點 法遵一票否決權：外部獨立律師，技術進度不得碾壓法遵|boss|legal","盲點 異常金幣即時凍結SOP（異常轉讓/輸贏異常）|risk|finance","盲點 人員重切決策：欣燁拆分、晉杰客服當責、建洲去備援評估|boss|ops"]),
 ]
 questions = [
@@ -37,7 +37,7 @@ questions = [
  ("Q6","先送金幣額度、效期與條件",""),("Q7","舊客戶名單來源位置與授權",""),("Q8","名單發送通道、每日上限、暫停門檻",""),
  ("Q9","上架地區與年齡政策",""),("Q10","App內是否販售點數與定價",""),("Q11","Apple／Google組織帳號與D-U-N-S現況",""),
  ("Q12","App形態與簽章保管方式",""),("Q13","地推地點、人力與預算",""),("Q14","數位行銷企劃案吳總簽核時程",""),
- ("Q15","站外溝通管道選擇與管理員",""),("Q16","負荷拆分與備援人選定案",""),
+ ("Q15","站外溝通管道選擇與管理員",""),("Q16","分工與備援人選定案",""),
  ("Q17","Gemini人員重切是否採納（晉杰客服當責等）",""),("Q18","站外開放社群首期是否禁止",""),
  ("Q19","盛欣Gmail IAM管理員與各人員@shengxingamers.com帳號清單","Howard liao.howard@shengxingamers.com；其餘待填"),
 ]
