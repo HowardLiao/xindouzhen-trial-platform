@@ -137,11 +137,23 @@ details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 <span class="kpi">正式上線 <b>2027-04-01</b> <span id="cdLaunch">—</span></span>
 </div></section>
 <nav id="sheetTabs" style="display:flex;gap:4px;flex-wrap:wrap;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:4px">
+<button data-tab="war" onclick="showSheet('war')">戰情室</button>
 <button data-tab="wbs" onclick="showSheet('wbs')">WBS</button>
 <button data-tab="checklist" onclick="showSheet('checklist')">當責檢核表</button>
 <button data-tab="gov" onclick="showSheet('gov')">治理與簽核</button>
 </nav>
 <style>#sheetTabs button{flex:1;border:0;background:transparent;border-radius:7px;padding:8px 12px;cursor:pointer;font-size:14px;font-weight:500;color:var(--mut)}#sheetTabs button.active{background:#fff;color:var(--txt);box-shadow:0 1px 3px rgba(0,0,0,.12)}</style>
+<section class="card" data-sheet="war"><h2>全案健康度</h2><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><span id="healthLight" style="font-size:28px">🟡</span><span id="healthText" style="font-size:15px">黃燈：決策與帳號送件進行中</span><span class="meta" id="healthMeta"></span></div></section>
+<section class="card" data-sheet="war"><h2>里程碑</h2><div class="gates">
+<div class="gate"><b>M0 決策凍結</b><br><span class="meta">01-07</span></div>
+<div class="gate"><b>M1 法遵帳號</b><br><span class="meta">01-15</span></div>
+<div class="gate"><b>M2 產品凍結</b><br><span class="meta">01-22</span></div>
+<div class="gate"><b>M3 培訓考核</b><br><span class="meta">01-28</span></div>
+<div class="gate"><b>T0 試營運封測</b><br><span class="meta">01-29</span></div>
+<div class="gate"><b>正式上線</b><br><span class="meta">04-01</span></div></div></section>
+<section class="card" data-sheet="war"><h2>紅色卡點（前 3）</h2><div id="warBlockers" class="meta">—</div></section>
+<section class="card" data-sheet="war"><h2>本週交付</h2><div class="meta" style="line-height:2">01-07 Q1–Q19 決策定案（Howard）<br>01-08 試營運企劃書送簽（欣燁主軸、建洲送簽）<br>01-08 Apple／Google 組織帳號送件（建洲）</div></section>
+<section class="card" data-sheet="war"><h2>Go／No-Go 閘門</h2><div id="warGates" class="gates"></div></section>
 <section class="card" data-sheet="wbs"><h2>卡點清單</h2><div id="blockers" class="meta">—</div></section>
 <section class="card" data-sheet="wbs"><h2>時程與里程碑</h2>
 <p class="meta">基準：2027 年 1 月底前開始試營運（建議 T0 = 2027-01-29 週五，避開 01-31 週日）、2027-04-01 正式上線。完整個人及全部 WBS 見 <a href="WBS.md">WBS.md</a>。</p>
@@ -271,7 +283,9 @@ function renderGates(){
  const total=DATA.items.length,done=DATA.items.filter(i=>["done","na"].includes(itemState(i.id).status)).length;
  const blk=DATA.items.filter(i=>itemState(i.id).status==="blocked");
 const qLeft=DATA.questions.filter(q=>!(state.answers&&state.answers[q.id])).length;
-document.getElementById("blockers").innerHTML=(blk.length?blk.map(i=>`<div style="color:var(--bad)">● ${i.id} ${esc(i.title)}（A ${esc(role(i.a).name)}）</div>`).join(""):"目前無阻塞項目")+"<div style='margin-top:6px'>待確認未答：<b>"+qLeft+"</b>／"+DATA.questions.length+"（見治理與簽核）</div>";
+document.getElementById("warBlockers").innerHTML=(blk.length?blk.slice(0,3).map(i=>`<div style="color:var(--bad)">● ${i.id} ${esc(i.title)}（A ${esc(role(i.a).name)}）</div>`).join(""):"目前無阻塞項目")+"<div style='margin-top:6px'>待確認未答：<b>"+qLeft+"</b>／"+DATA.questions.length+"</div>";
+ document.getElementById("warGates").innerHTML=document.getElementById("gates").innerHTML;
+ document.getElementById("blockers").innerHTML=(blk.length?blk.map(i=>`<div style="color:var(--bad)">● ${i.id} ${esc(i.title)}（A ${esc(role(i.a).name)}）</div>`).join(""):"目前無阻塞項目")+"<div style='margin-top:6px'>待確認未答：<b>"+qLeft+"</b>／"+DATA.questions.length+"（見治理與簽核）</div>";
 document.getElementById("overall").textContent=`總進度 ${done}／${total}（${Math.round(done/total*100)}%）`;
 }
 function saveField(id,k,v){const old=itemState(id)[k]||"";if(old===v)return;
@@ -373,7 +387,7 @@ function showSheet(name){if(name==="wbs")setTimeout(initGantt,50);
  document.querySelector(".layout").style.gridTemplateColumns=name==="checklist"?"":"1fr";
  window.scrollTo({top:0,behavior:"smooth"});
 }
-showSheet("wbs");renderLog();
+showSheet("war");renderLog();
 render();
 </script></body></html>
 """
@@ -408,7 +422,7 @@ _tasks=[]
 for _r in rows[11:]:
     _c=[x.strip() for x in _r.strip("|").split("|")]
     if len(_c)<7 or not _c[4][:2].isdigit(): continue
-    _tasks.append({"id":"t"+_c[0].replace(".","_"),"name":f"{_c[0]} {_c[1]}（{_c[2]}）","start":f"2027-{_c[4]}","end":f"2027-{_c[5]}","progress":0})
+    _tasks.append({"id":"t"+_c[0].replace(".","_"),"name":f"{_c[0]} {_c[1]}"+("" if "Howard簽核" in _c[1] and _c[2]=="Howard" else f"（{_c[2]}）"),"start":f"2027-{_c[4]}","end":f"2027-{_c[5]}","progress":0})
 import json as _json
 html=html.replace("__GANTT_TASKS__",_json.dumps(_tasks,ensure_ascii=False))
 html=html.replace("__WBS_TABLE__",tbl(rows[10:]))
