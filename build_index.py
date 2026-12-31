@@ -302,7 +302,7 @@ WEEKS = [
     {"id": "W9-W11", "topic": "名單發送", "name": "第 9–11 週 名單發送與送審", "badge": "03/02–03/19", "range": "03-02（二）～ 03-19（五）", "start": "2027-03-02", "end": "2027-03-19", "days": "14天", "focus": "舊名單分批發送（春節後、每日上限、退訂監控）、正式版送審", "milestone": "M6 名單分批發送 (03-02)", "dep": "Send 閘門"},
     {"id": "W12", "topic": "雙平台核准", "name": "第 12 週 雙平台核准", "badge": "03/22–03/26", "range": "03-22（一）～ 03-26（五）", "start": "2027-03-22", "end": "2027-03-26", "days": "5天", "focus": "雙平台核准確認（3/25）、退件修改緩衝", "milestone": "M7 雙平台正式版核准 (03-25)", "dep": "送審"},
     {"id": "W13", "topic": "正式上線", "name": "第 13 週 公開上線", "badge": "03/29–04/01", "range": "03-29（一）～ 04-01（四）", "start": "2027-03-29", "end": "2027-04-01", "days": "4天", "focus": "發布演練、行銷投放準備、4/1 正式上線", "milestone": "M8 正式上線 (04-01)", "dep": "雙平台核准"},
-    {"id": "Hypercare", "topic": "陪跑結案", "name": "上線陪跑 Hypercare", "badge": "04/02–04/14", "range": "04-02（五）～ 04-14（三）", "start": "2027-04-02", "end": "2027-04-14", "days": "7天", "focus": "Hypercare 守備、結案報告、轉常態營運", "milestone": "M9 陪跑結束 (04-14)", "dep": "正式上線"}
+    {"id": "Hypercare", "topic": "第一階段陪跑", "name": "第一階段陪跑 Hypercare", "badge": "04/02–04/14", "range": "04-02（五）～ 04-14（三）", "start": "2027-04-02", "end": "2027-04-14", "days": "7天", "focus": "第一階段陪跑守備、首期數據覆盤、轉入常態維運", "milestone": "M9 第一階段陪跑 (04-14)", "dep": "正式上線"}
 ]
 
 # 10 大里程碑清單
@@ -316,7 +316,7 @@ MILESTONES = [
     {"id": "M6", "name": "名單發送", "date": "2027-03-02", "desc": "Send閘門通過、舊歡樂城名單分批發送"},
     {"id": "M7", "name": "公開放量上架", "date": "2027-03-25", "desc": "雙平台已於1月底核准就緒，03-25 正式開放商店公開下載與放量"},
     {"id": "M8", "name": "正式上線", "date": "2027-04-01", "desc": "行銷正式投放、公開運營全面啟動"},
-    {"id": "M9", "name": "陪跑結束", "date": "2027-04-14", "desc": "Hypercare 結案、轉入常態營運"}
+    {"id": "M9", "name": "第一階段陪跑", "date": "2027-04-14", "desc": "第一階段 Hypercare 陪跑結案、轉入常態維運"}
 ]
 
 items = []
@@ -1023,25 +1023,6 @@ body.presentation-mode .kpi-val { font-size: 34px; }
 
   <!-- ==================== 頁籤 1：當週當責與戰情總覽 ==================== -->
   <section id="tab-weekly" class="tab-content">
-    <!-- 專案重大現狀橫幅：工程完工，聚焦 Domain 與送審 -->
-    <div style="background: linear-gradient(135deg, #064e3b 0%, #065f46 100%); color: #fff; border-radius: var(--radius); padding: 16px 20px; margin-bottom: 16px; border: 1px solid #059669; box-shadow: var(--shadow);">
-      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
-        <div style="display: flex; align-items: center; gap: 12px;">
-          <span style="font-size: 26px;">🎉</span>
-          <div>
-            <h3 style="margin: 0; font-size: 16px; font-weight: 800; color: #ecfdf5; letter-spacing: -0.01em;">
-              重大進展：所有程式與工程動作已全數完成！
-            </h3>
-            <p style="margin: 3px 0 0; font-size: 13px; color: #a7f3d0; line-height: 1.4;">
-              研發代碼、伺服器架構、隨機配桌防弊與資安弱掃已全數通過驗收。<b>現階段全案唯一戰略核心：1. 申請 Domain 網域 ➔ 2. 雙平台送審核准（建洲主責，最晚一月底完成）➔ 3. 銜接 1/29 試營運封測！</b>
-            </p>
-          </div>
-        </div>
-        <div style="display:flex; gap:8px;">
-          <span class="btn sm" style="background:#10b981; border-color:#059669; color:#fff; cursor:default; font-weight:700;">✅ 工程研發 100% 完工</span>
-        </div>
-      </div>
-    </div>
     <!-- 全案指標與倒數卡片 -->
     <div class="card" style="margin-bottom: 16px;">
       <div class="card-header">
