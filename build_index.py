@@ -216,7 +216,8 @@ function renderNav(){
  `<button data-sec="" class="${!sec?"active":""}"><span>全部章節</span><span class="cnt">${DATA.items.filter(i=>["done","na"].includes(itemState(i.id).status)).length}／${DATA.items.length}</span></button>`+
  DATA.sections.map(s=>{const all=DATA.items.filter(i=>i.section===s.id);
   const done=all.filter(i=>["done","na"].includes(itemState(i.id).status)).length;
-  return `<button data-sec="${s.id}" class="${sec===s.id?"active":""}"><span>${s.id}. ${esc(s.title)}</span><span class="cnt">${done}／${all.length}</span></button>`;}).join("");
+  const owners=[...new Set(all.map(i=>role(i.a).name))].join("、");
+  return `<button data-sec="${s.id}" class="${sec===s.id?"active":""}"><span>${s.id}. ${esc(s.title)}<br><small style="opacity:.65">負責人：${owners}</small></span><span class="cnt">${done}／${all.length}</span></button>`;}).join("");
  document.querySelectorAll("#sideNav button").forEach(b=>b.onclick=()=>{fs.value=b.dataset.sec;render();
   document.getElementById("filterStatus").scrollIntoView({behavior:"smooth",block:"start"});});
 }
