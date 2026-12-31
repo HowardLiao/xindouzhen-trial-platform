@@ -232,7 +232,7 @@ function renderNav(){
 function filterPerson(n){
   const target=(fp.value===n)?"":n;
   document.getElementById("q").value="";document.getElementById("fStatus").value="";fs.value="";
-  fp.value=target;render();
+  fp.value=target;render();showSheet("checklist");document.getElementById("filterStatus").scrollIntoView({behavior:"smooth",block:"start"});
   document.getElementById("filterStatus").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function clearFilters(){
