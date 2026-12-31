@@ -155,7 +155,7 @@ details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 <div class="gate"><b>M8 正式上線</b><br><span class="meta">2027-04-01</span></div>
 <div class="gate"><b>M9 陪跑結束</b><br><span class="meta">2027-04-14</span></div>
 </div></section>
-<div data-sheet="wbs" style="display:flex;gap:6px;align-items:center"><span class="meta">WBS 字體</span><button class="btn ghost" onclick="wbsZoom(-1)">A−</button><button class="btn ghost" onclick="wbsZoom(1)">A＋ 放大</button><span class="meta">甘特圖</span><button class="btn ghost" onclick="ganttZoom(-400)">− 縮小</button><button class="btn ghost" onclick="ganttZoom(400)">＋ 拉開</button></div>
+<div data-sheet="wbs" style="display:flex;gap:6px;align-items:center"><span class="meta">WBS 字體</span><button class="btn ghost" onclick="wbsZoom(-1)">A−</button><button class="btn ghost" onclick="wbsZoom(1)">A＋ 放大</button><span class="meta">甘特圖</span><button class="btn ghost" onclick="ganttZoom(-400)">− 縮小</button><button class="btn ghost" onclick="ganttZoom(400)">＋ 拉開</button><input type="range" min="900" max="4000" value="1600" style="flex:1;min-width:140px" oninput="ganttW=+this.value;const g=document.getElementById('gantt');if(g)g.style.minWidth=ganttW+'px'" aria-label="甘特圖拉寬"></div>
 <section class="card" data-sheet="wbs"><h2>例假日（已排除，不排工作）</h2><p style="margin:0;line-height:1.9">元旦 1/1（五）｜春節 2/4（四）–2/10（三）共 7 天｜228 補假 3/1（一）｜清明補假 4/5（一）–4/6（二）｜每週六、日<br><span class="meta">春節與清明期間僅值班陪跑。</span></p></section>
 <section class="card" data-sheet="wbs"><h2>WBS 時間表（甘特圖）</h2><div style="overflow-x:auto">__GANTT__</div><p class="meta">灰色帶＝例假日（春節 2/4–2/10、228 補假 3/1、清明 4/5–4/6）；紅線＝試營運 1/29、正式上線 4/1。</p></section>
 <section class="card" data-sheet="wbs"><h2>全部 WBS</h2><div style="overflow-x:auto">__WBS_TABLE__</div></section>
