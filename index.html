@@ -103,6 +103,7 @@ details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 <div class="gate"><b>M3 培訓考核</b><br><span class="meta">01-28</span></div>
 <div class="gate"><b>T0 試營運封測</b><br><span class="meta">01-29</span></div>
 <div class="gate"><b>正式上線</b><br><span class="meta">04-01</span></div></div></section>
+<section class="card" data-sheet="war"><h2>我的工作（由近到遠）</h2><div id="myWork" class="meta">—</div></section>
 <section class="card" data-sheet="war"><h2>紅色卡點（前 3）</h2><div id="warBlockers" class="meta">—</div></section>
 <section class="card" data-sheet="war"><h2>本週交付</h2><div class="meta" style="line-height:2">01-07 Q1–Q19 決策定案（Howard）<br>01-08 試營運企劃書送簽（欣燁主軸、建洲送簽）<br>01-08 Apple／Google 組織帳號送件（建洲）</div></section>
 <section class="card" data-sheet="war"><h2>Go／No-Go 閘門</h2><div id="warGates" class="gates"></div></section>
@@ -241,7 +242,9 @@ function renderGates(){
  const total=DATA.items.length,done=DATA.items.filter(i=>["done","na"].includes(itemState(i.id).status)).length;
  const blk=DATA.items.filter(i=>itemState(i.id).status==="blocked");
 const qLeft=DATA.questions.filter(q=>!(state.answers&&state.answers[q.id])).length;
-document.getElementById("warBlockers").innerHTML=(blk.length?blk.slice(0,3).map(i=>`<div style="color:var(--bad)">● ${i.id} ${esc(i.title)}（A ${esc(role(i.a).name)}）</div>`).join(""):"目前無阻塞項目")+"<div style='margin-top:6px'>待確認未答：<b>"+qLeft+"</b>／"+DATA.questions.length+"</div>";
+{const u=state.answers.loginUser||"";const mine=DATA.items.filter(i=>u&&(role(i.a).name===u||role(i.r).name===u||u.toLowerCase()===role(i.a).name.toLowerCase())).map(i=>({i,v:itemState(i.id)})).filter(x=>!["done","na"].includes(x.v.status)).sort((a,b)=>(a.v.due||"9999").localeCompare(b.v.due||"9999"));
+ document.getElementById("myWork").innerHTML=mine.length?mine.slice(0,15).map(x=>`<div>${esc(x.v.due||"未填")}・${x.i.id} ${esc(x.i.title)}（當責 ${esc(role(x.i.a).name)}）</div>`).join(""):"登入帳號與負責人姓名相同時，這裡列出你的工作（由近到遠）。";}
+ document.getElementById("warBlockers").innerHTML=(blk.length?blk.slice(0,3).map(i=>`<div style="color:var(--bad)">● ${i.id} ${esc(i.title)}（A ${esc(role(i.a).name)}）</div>`).join(""):"目前無阻塞項目")+"<div style='margin-top:6px'>待確認未答：<b>"+qLeft+"</b>／"+DATA.questions.length+"</div>";
  document.getElementById("warGates").innerHTML=document.getElementById("gates").innerHTML;
  document.getElementById("blockers").innerHTML=(blk.length?blk.map(i=>`<div style="color:var(--bad)">● ${i.id} ${esc(i.title)}（A ${esc(role(i.a).name)}）</div>`).join(""):"目前無阻塞項目")+"<div style='margin-top:6px'>待確認未答：<b>"+qLeft+"</b>／"+DATA.questions.length+"（見治理與簽核）</div>";
 document.getElementById("overall").textContent=`總進度 ${done}／${total}（${Math.round(done/total*100)}%）`;
