@@ -18,7 +18,7 @@ S = [
 ("A","法遵與消費者保護","法遵",["娛樂定位定案：點數不可兌現、不可轉讓、禁止私下交易|boss|legal","律師就玩法與收費方式出具書面意見|legal|legal","服務條款、遊戲管理規則、退費規則定版|legal|product","隱私權政策與個資蒐集告知（目的、類別、保存、刪除窗口）|legal|admin","定型化契約審閱期與未滿18歲法定代理人同意標示|legal|product","遊戲歷程與牌局紀錄保存至少30日可查詢|legal|tech","廣告與商店文案紅線核對：不出現贏錢、出金、換現金暗示|legal|marketing","責任遊戲：儲值上限、冷靜期、自我限制入口|product|tech","客訴與爭議處理法源與回覆時限寫入SOP|csLead|cs","法遵文件版本管理與簽核留檔|legal|admin","法遵一票否決權：外部獨立律師，技術進度不得碾壓法遵|boss|legal"]),
 ("B","公司品牌與帳號","法遵",["營業登記項目與經營主體確認|boss|admin","平台名稱與商標權利狀態確認|boss|admin","公司網域、官網、客服信箱與電話就緒|admin|tech","Apple組織帳號與D-U-N-S資料補齊送件|store|admin","Google Play組織帳號驗證送件|store|admin","品牌素材定版：鬥陣聯盟遊戲Logo、HZ公司Logo|product|marketing","對外聯絡窗口與媒體／主管機關回應流程|boss|admin","公司文件與印鑑使用授權清單|boss|admin"]),
 ("C","產品凍結","產品",["試營運遊戲清單凍結（先1–2款）|product|tech","玩法規則、台數與結算表定版公告|product|ops","新手教學與快速配桌流程完成|product|tech","排行榜、任務、送金幣等活動規格凍結|product|ops","已知Bug清單與嚴重度分級、修復排程|tech|product","版本凍結日與變更核准流程|product|tech","測試報告簽核（規則、結算、斷線重連）|tech|qa"]),
-("D","技術／SRE／資安","技術",["正式與測試環境分離、版號可追溯|tech|tech","Server authoritative：洗牌、發牌、判定、結算在伺服器|tech|tech","WebSocket連線、斷線重連、牌局恢復|tech|tech","負載測試：同時在線、同時開桌、配桌等待時間|tech|ops","資料庫備份與還原演練完成|tech|tech","監控告警與值班on-call表上線|tech|ops","WAF／DDoS防護、TLS、網域設定|tech|tech","後台MFA、權限分級、操作稽核log|tech|risk","金鑰與密鑰管理（不進版控、不貼聊天）|tech|tech","弱點掃描／滲透測試與修復|tech|risk","回滾方案與停機公告模板演練|tech|ops","RNG與每局事件log可重播查核|risk|tech","IAM認證：所有登入者一律用盛欣Gmail（Google Workspace shengxingamers.com）做IAM/SSO認證，如Howard liao.howard@shengxingamers.com|tech|admin","IAM網域限制：僅允許@shengxingamers.com帳號登入後台，個人Gmail與外部帳號一律拒絕|tech|risk","IAM群組與權限對應：依角色建Google群組（技術/法遵/客服/風控/金流/上架/鑫鬥陣），最小權限RBAC|tech|admin","IAM強制MFA（兩步驟驗證）與登入稽核log，異常登入告警|tech|risk","IAM到職開通/離職停用流程：人員異動24小時內同步權限，鑫鬥陣伙伴帳號到期自動停用|admin|tech"]),
+("D","技術／SRE／資安","技術",["正式與測試環境分離、版號可追溯|tech|tech","Server authoritative：洗牌、發牌、判定、結算在伺服器|tech|tech","WebSocket連線、斷線重連、牌局恢復|tech|tech","負載測試：同時在線、同時開桌、配桌等待時間|tech|ops","資料庫備份與還原演練完成|tech|tech","監控告警與值班on-call表上線|tech|ops","WAF／DDoS防護、TLS、網域設定|tech|tech","後台MFA、權限分級、操作稽核log|tech|risk","金鑰與密鑰管理（不進版控、不貼聊天）|tech|tech","弱點掃描／滲透測試與修復|tech|risk","回滾方案與停機公告模板演練|tech|ops","RNG與每局事件log可重播查核|risk|tech"]),
 ("E","防弊風控","防弊",["多帳號與裝置指紋偵測|risk|tech","同桌串通、故意輸分（chip dumping）偵測|risk|tech","機器人／外掛偵測與處置流程|risk|tech","異常儲值與異常贏分警示門檻|risk|finance","封號、凍結、申訴與解封核准流程|risk|csLead","風控案件日報與誤判回顧|risk|ops","排行榜防刷與異常帳號排除|risk|product","代理／推廣伙伴行為紅線：不兌現、不以輸贏抽成|risk|partnerLead","疑似私下交易通報與證據保全|risk|cs","封死桌內轉幣：全面隨機配桌、禁私密房轉幣|risk|tech","實名手機驗證＋設備限制防刷（防模擬器/多開/腳本農幣）|risk|tech","異常金幣即時凍結SOP（異常轉讓/輸贏異常）|risk|finance"]),
 ("F","金流","金流",["第一期是否收費定案（建議先不收費或只發測試點數）|boss|finance","App內點數販售走Apple IAP／Google Play Billing|finance|store","點數定價、效期、不可兌現標示清楚|finance|product","儲值入帳、補單、退款、chargeback流程|finance|csLead","發票開立與對帳流程（每日）|finance|admin","儲值上限與異常交易警示|finance|risk","金流商／商店抽成試算與毛利確認|finance|boss","客服查單權限最小化、不可自行承諾退費|csLead|cs","IAP串接＋儲值失敗補單＋每日對帳與退款演練|finance|csLead","送金幣綁定豆：不可轉移、設效期、不參與兌獎|product|tech"]),
 ("G","客服人員的當責","值班",["客服當責者定版：欣燁（備援晉杰）|boss|csLead","值班表、服務時段、尖峰加人與遞補|csLead|cs","客訴分級P0–P3與SLA首回／結案時限|csLead|cs","補償／退費／解封授權額度表，超額上呈Howard|boss|csLead","FAQ與話術庫定版，不得自創承諾|csLead|cs","客服紅線簽收：不私加玩家、不代儲、不承諾兌現|csLead|cs","每日營運日報：客訴量、重大案件、異常帳號|csLead|ops","品質抽查與錯誤承諾糾正、回訓|csLead|cs","客服KPI：首回時間、結案時間、重開率、升級正確率|csLead|ops","客服單一渠道與公關應變SOP（禁回答變現問題）|csLead|cs"]),
@@ -38,7 +38,7 @@ questions = [
  ("Q12","App形態與簽章保管方式",""),("Q13","地推地點、人力與預算",""),("Q14","數位行銷企劃案Howard簽核時程",""),
  ("Q15","站外溝通管道選擇與管理員",""),("Q16","分工與備援人選定案",""),
  ("Q17","人員分工重切是否採納（晉杰客服當責等）",""),("Q18","站外開放社群首期是否禁止",""),
- ("Q19","盛欣Gmail IAM管理員與各人員@shengxingamers.com帳號清單","Howard liao.howard@shengxingamers.com；其餘待填"),
+ ("Q19","臻禾後台登入帳號清單（每人一組帳密）","待填"),
 ]
 items=[]; sections=[]
 for sid,title,gate,arr in S:
@@ -117,11 +117,11 @@ details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 <div class="card" style="width:min(400px,100%);text-align:center;padding:28px">
 <img class="company-logo" alt="HZ 公司 Logo" src="__HZ__" style="width:56px;height:56px">
 <div style="display:flex;justify-content:center;align-items:center;gap:10px;margin-top:12px"><img class="game-logo" alt="鬥陣聯盟 遊戲 Logo" src="__GAME__"><h1>鑫鬥陣試營運當責平台</h1></div>
-<p class="meta" style="margin:10px 0 18px">登入 IAM 認證<br>所有登入者一律用盛欣 Gmail（Google Workspace）<br>僅允許 <b>@shengxingamers.com</b> 帳號，個人 Gmail 拒絕登入</p>
-<label style="text-align:left">帳號（公司信箱）<span style="display:flex;align-items:center;gap:0"><input id="loginEmail" type="text" autocomplete="username" placeholder="英文帳號" style="flex:1;border-radius:6px 0 0 6px"><span style="border:1px solid var(--line);border-left:0;border-radius:0 6px 6px 0;padding:7px 10px;background:var(--soft);font-size:13px;color:var(--mut)">@shengxingamers.com</span></span></label>
+<p class="meta" style="margin:10px 0 18px">臻禾・鑫鬥陣<br>請輸入帳號與密碼登入</p>
+<label style="text-align:left">帳號<input id="loginEmail" type="text" autocomplete="username" placeholder="請輸入帳號"></label>
 <label style="text-align:left;margin-top:10px">密碼<input id="loginPwd" type="password" autocomplete="current-password" placeholder="請輸入密碼" style="width:100%"></label>
 <div id="loginMsg" class="planMsg"></div>
-<button class="btn" style="width:100%;margin-top:14px;padding:10px" onclick="doLogin()">使用 Google 登入（盛欣 Gmail SSO）</button>
+<button class="btn" style="width:100%;margin-top:14px;padding:10px" onclick="doLogin()">登入</button>
 <p class="meta" style="margin-top:14px">強制 MFA 兩步驟驗證・依角色群組 RBAC・登入稽核 log<br>正式環境串接 Google Workspace SSO 後啟用</p>
 </div></div>
 <div class="layout">
@@ -322,8 +322,6 @@ document.getElementById("dlBtn").onclick=()=>{const a=document.createElement("a"
  a.href=url;a.download="xindouzhen-checklist-progress.json";document.body.appendChild(a);a.click();
  a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 document.getElementById("resetBtn").onclick=()=>{if(confirm("確定重置全部進度？")){state={items:{},answers:{}};save();location.reload();}};
-function showIAM(){document.getElementById("q").value="IAM";fp.value="";document.getElementById("fStatus").value="";fs.value="";render();
- document.getElementById("filterStatus").scrollIntoView({behavior:"smooth",block:"start"});}
 const HOLIDAYS=new Set(["2027-01-01","2027-02-04","2027-02-05","2027-02-08","2027-02-09","2027-02-10","2027-03-01","2027-04-05","2027-04-06"]);
 function workdaysTo(date){const t=new Date(date+"T00:00:00+08:00");let d=new Date();d=new Date(d.getFullYear(),d.getMonth(),d.getDate());let n=0;
  while(d<t){d.setDate(d.getDate()+1);const wd=d.getDay();const key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -335,9 +333,8 @@ countdown("cdTrial","2027-01-29");countdown("cdLaunch","2027-04-01");
 
 function openLogin(){document.getElementById("loginScreen").style.display="flex";}
 function closeLogin(){document.getElementById("loginScreen").style.display="none";}
-function doLogin(){let v=document.getElementById("loginEmail").value.trim().toLowerCase().replace(/@.*$/,"");v=v?v+"@shengxingamers.com":"";
+function doLogin(){let v=document.getElementById("loginEmail").value.trim();
  const msg=document.getElementById("loginMsg");
- if(!v.endsWith("@shengxingamers.com")){msg.textContent="僅允許 @shengxingamers.com 公司信箱登入，個人 Gmail 已拒絕。";msg.classList.add("show");return;}
  const pwd=document.getElementById("loginPwd").value;
  if(!pwd){msg.textContent="請輸入密碼。";msg.classList.add("show");return;}
  document.getElementById("loginPwd").value="";
