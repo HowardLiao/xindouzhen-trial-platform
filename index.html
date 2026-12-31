@@ -278,8 +278,10 @@ function workdaysTo(date){const t=new Date(date+"T00:00:00+08:00");let d=new Dat
  while(d<t){d.setDate(d.getDate()+1);const wd=d.getDay();const key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
   if(wd!==0&&wd!==6&&!HOLIDAYS.has(key))n++;}return n;}
 function countdown(id,date){const el=document.getElementById(id);if(!el)return;
- const tick=()=>{const n=workdaysTo(date);el.textContent=n>0?`倒數 ${n} 個工作天`:"就是今天";};
- tick();setInterval(tick,60000);}
+ const tick=()=>{const n=workdaysTo(date);const now=new Date();const end=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+  let r=Math.max(0,Math.floor((end-now)/1000));const h=String(Math.floor(r/3600)).padStart(2,"0"),m=String(Math.floor(r%3600/60)).padStart(2,"0"),sec=String(r%60).padStart(2,"0");
+  el.textContent=n>0?`倒數 ${n} 個工作天 ${h}:${m}:${sec}`:"就是今天";};
+ tick();setInterval(tick,1000);}
 countdown("cdTrial","2027-01-29");countdown("cdLaunch","2027-04-01");
 
 function openLogin(){document.getElementById("loginScreen").style.display="flex";}
