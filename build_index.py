@@ -175,6 +175,7 @@ details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 <div id="filterStatus" role="status" data-sheet="checklist"></div>
 <div id="sections" data-sheet="checklist"></div>
 <section class="card" data-sheet="gov"><h2>待確認 Q1–Q19</h2><div id="questions" class="grid"></div></section>
+<section class="card" data-sheet="gov"><h2>修改紀錄</h2><div id="modLog" class="meta">尚無修改紀錄（日期與規劃時間已由專家預填，各負責人可直接修改，修改會記錄在此）</div></section>
 <section class="card" data-sheet="gov"><h2>簽核</h2><div class="grid" id="signs"></div></section>
 <p class="meta">內部文件，含人員姓名；進度保存在此瀏覽器 localStorage。負責人第一次填寫每項時，必須填目標日期與規劃時間，才能標記進行中／完成；勾選完成前請填驗收證據。</p>
 </main></div>
@@ -182,7 +183,10 @@ details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 const DATA=__DATA__;
 const KEY="xindouzhen-trial-checklist-v1";
 let state={};try{state=JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){state={};}
-state.items=state.items||{}; state.answers=state.answers||{};
+state.items=state.items||{}; state.answers=state.answers||{}; state.log=state.log||[];
+const PLAN={A:["2027-01-15","1/5–1/15，律師意見＋定版"],B:["2027-01-15","1/5–1/15，帳號申請並行"],C:["2027-01-22","1/12–1/22，凍結前每日站會"],D:["2027-01-22","1/12–1/22，壓測排 1/20–1/22"],E:["2027-01-24","1/15–1/24，規則定版後演練"],F:["2027-01-24","1/15–1/24，沙盒先行"],G:["2027-01-24","1/15–1/24，話術定版＋排班"],H:["2027-01-28","1/15 培訓、1/22 演練、1/26 考核"],I:["2027-01-29","1/29 T0 上線，首週每日戰情會"],J:["2027-03-01","2 月清理、3/1 起分批發送"],K:["2027-03-25","2 月送審、預留退件修改 2 週"],L:["2027-01-28","1/26–1/28 演練＋四方簽核"],M:["2027-01-20","企劃書 1/10、行銷案 1/15 簽核"],N:["2027-01-24","1/20 前指定備援並交接"],O:["2027-01-15","1/8–1/15 決策定案"]};
+DATA.items.forEach(i=>{const cur=state.items[i.id]||{};const pl=PLAN[i.section];
+ if(pl&&!cur.due&&!cur.planned){state.items[i.id]={status:"todo",owner:"",evidence:"",...cur,due:pl[0],planned:pl[1],prefilled:"專家預填 2026-12-31"};}});
 const role=k=>DATA.roles.find(r=>r.key===k);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){alert("進度儲存失敗（瀏覽器儲存空間不足或被封鎖）");}};
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -253,6 +257,8 @@ function render(){
    b.textContent=on?"取消只看此人":"只看此人";b.setAttribute("aria-pressed",on?"true":"false");});
  renderGates();renderNav();
 }
+function renderLog(){const el=document.getElementById("modLog");if(!el)return;
+ el.innerHTML=state.log.length?state.log.slice(0,50).map(l=>`<div>${l.at.slice(0,16).replace("T"," ")}・${esc(l.by)}・${esc(l.item)} ${esc(l.field)}：${esc(l.from)||"（空）"} → ${esc(l.to)||"（空）"}</div>`).join(""):"尚無修改紀錄（日期與規劃時間已由專家預填，各負責人可直接修改，修改會記錄在此）";}
 function renderGates(){
  const gates=[...new Set(DATA.sections.map(s=>s.gate))];
  document.getElementById("gates").innerHTML=gates.map(g=>{
@@ -268,7 +274,10 @@ const qLeft=DATA.questions.filter(q=>!(state.answers&&state.answers[q.id])).leng
 document.getElementById("blockers").innerHTML=(blk.length?blk.map(i=>`<div style="color:var(--bad)">● ${i.id} ${esc(i.title)}（A ${esc(role(i.a).name)}）</div>`).join(""):"目前無阻塞項目")+"<div style='margin-top:6px'>待確認未答：<b>"+qLeft+"</b>／"+DATA.questions.length+"（見治理與簽核）</div>";
 document.getElementById("overall").textContent=`總進度 ${done}／${total}（${Math.round(done/total*100)}%）`;
 }
-function saveField(id,k,v){state.items[id]={...itemState(id),[k]:v};save();}
+function saveField(id,k,v){const old=itemState(id)[k]||"";if(old===v)return;
+ state.items[id]={...itemState(id),[k]:v,lastBy:state.answers.loginUser||"未登入",lastAt:new Date().toISOString()};
+ state.log.unshift({at:new Date().toISOString(),by:state.answers.loginUser||"未登入",item:id,field:k,from:String(old).slice(0,60),to:String(v).slice(0,60)});
+ state.log=state.log.slice(0,500);save();renderLog();}
 function checkPlan(id,fromOwner){
   const v=itemState(id),missing=[];
   if(!v.due)missing.push("目標日期");if(!(v.planned||"").trim())missing.push("規劃時間");
@@ -351,7 +360,7 @@ function showSheet(name){
  document.querySelector(".layout").style.gridTemplateColumns=name==="checklist"?"":"1fr";
  window.scrollTo({top:0,behavior:"smooth"});
 }
-showSheet("overview");
+showSheet("overview");renderLog();
 render();
 </script></body></html>
 """
