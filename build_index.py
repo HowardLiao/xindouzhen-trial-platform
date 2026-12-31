@@ -185,7 +185,7 @@ S = [
         "雙平台提審W3（1/22前）通過，提審備註禁敏感字眼|store|legal"
     ]),
     ("L","簽核與演練","值班",[
-        "Go／No-Go四方簽核：Howard、Howard、欣燁、建洲|admin|admin",
+        "試營運開服前綜合演練與開服核准驗收|admin|admin",
         "演練S1斷線掉局與牌局恢復|tech|cs",
         "演練S2結算爭議查核與回覆|risk|csLead",
         "演練S3儲值未入帳補單|finance|cs",
@@ -227,37 +227,17 @@ S = [
 ]
 
 # 19 大待確認關鍵決策 Q1–Q19
-questions = [
-    ("Q1", "客服當責者人選", "欣燁（備援晉杰）"),
-    ("Q2", "鑫鬥陣角色／人數／窗口", "窗口欣燁（備援晉杰）；人數待填"),
-    ("Q3", "試營運起日（T0）", "2027-01-29（五）建議，1月底前；正式上線2027-04-01"),
-    ("Q4", "第一期是否收費／測試點數", ""),
-    ("Q5", "試營運企劃書交付日", ""),
-    ("Q6", "先送金幣額度、效期與條件", ""),
-    ("Q7", "舊客戶名單來源位置與授權", ""),
-    ("Q8", "名單發送通道、每日上限、暫停門檻", ""),
-    ("Q9", "上架地區與年齡政策", ""),
-    ("Q10", "App內是否販售點數與定價", ""),
-    ("Q11", "Apple／Google組織帳號與D-U-N-S現況", ""),
-    ("Q12", "App形態與簽章保管方式", ""),
-    ("Q13", "地推地點、人力與預算", ""),
-    ("Q14", "數位行銷企劃案簽核時程", ""),
-    ("Q15", "站外溝通管道選擇與管理員", ""),
-    ("Q16", "分工與備援人選定案", ""),
-    ("Q17", "人員分工重切是否採納（晉杰客服當責等）", ""),
-    ("Q18", "站外開放社群首期是否禁止", ""),
-    ("Q19", "臻禾後台登入帳號清單（每人一組帳密）", "待填")
-]
+questions = []
 
 # 36 個 WBS 任務完整結構化資料
 WBS_TASKS = [
-    {"wbs": "1.1", "task": "決策凍結：Q1–Q19 定案", "a": "欣燁", "r": "欣燁", "start": "2027-01-04", "end": "2027-01-07", "days": 4, "deliverable": "決策紀錄簽核", "gate": "M0"},
+    {"wbs": "1.1", "task": "決策凍結：營運與法規政策定案", "a": "欣燁", "r": "欣燁", "start": "2027-01-04", "end": "2027-01-07", "days": 4, "deliverable": "營運與法規政策簽核紀錄", "gate": "M0"},
     {"wbs": "1.2", "task": "試營運企劃書（欣燁主軸、建洲送簽）", "a": "欣燁", "r": "欣燁、建洲", "start": "2027-01-04", "end": "2027-01-08", "days": 5, "deliverable": "企劃書核准版", "gate": "M0"},
     {"wbs": "1.3", "task": "數位行銷企劃案（欣燁主軸、建洲送簽）", "a": "欣燁", "r": "欣燁、建洲", "start": "2027-01-05", "end": "2027-01-15", "days": 9, "deliverable": "簽核文件（未簽不投放）", "gate": "M1"},
     {"wbs": "2.2", "task": "舊名單個資授權鏈法律意見", "a": "建洲", "r": "建洲", "start": "2027-01-05", "end": "2027-01-15", "days": 9, "deliverable": "意見書／不合規銷毀紀錄", "gate": "M1"},
     {"wbs": "2.3", "task": "條款、隱私、退費、定型化契約定版", "a": "欣燁", "r": "欣燁", "start": "2027-01-05", "end": "2027-01-15", "days": 9, "deliverable": "文件定版＋版本留檔", "gate": "M1"},
     {"wbs": "2.4", "task": "代理改推廣員定義與防幣商切結", "a": "欣燁", "r": "欣燁", "start": "2027-01-08", "end": "2027-01-20", "days": 9, "deliverable": "切結書範本", "gate": "M2"},
-    {"wbs": "2.5", "task": "站外社群首期政策定案", "a": "欣燁", "r": "欣燁", "start": "2027-01-04", "end": "2027-01-07", "days": 4, "deliverable": "決策紀錄（Q18）", "gate": "M0"},
+    {"wbs": "2.5", "task": "站外社群首期政策定案", "a": "欣燁", "r": "欣燁", "start": "2027-01-04", "end": "2027-01-07", "days": 4, "deliverable": "站外社群首期管制規範", "gate": "M0"},
         {"wbs": "3.0", "task": "申請 Domain 與公司官網／客服通道就緒（官網已做好）", "a": "建洲", "r": "建洲、柏凱", "start": "2027-01-04", "end": "2027-01-08", "days": 5, "deliverable": "官網已就緒＋網域解析與客服通道通暢", "gate": "M0"},
     {"wbs": "3.1", "task": "Apple 組織帳號＋鄧白氏（D-U-N-S）核准（試營運前已就緒）", "a": "建洲", "r": "建洲", "start": "2027-01-04", "end": "2027-01-12", "days": 7, "deliverable": "鄧白氏代碼與 Apple 組織帳號核准通知", "gate": "M1"},
     {"wbs": "3.2", "task": "Google Play 組織帳號驗證（試營運前已就緒）", "a": "建洲", "r": "建洲", "start": "2027-01-04", "end": "2027-01-12", "days": 7, "deliverable": "Google Play 開發者組織帳號驗證通過", "gate": "M1"},
@@ -276,7 +256,7 @@ WBS_TASKS = [
     {"wbs": "5.2", "task": "鑫鬥陣教材 T-14 定版", "a": "欣燁", "r": "欣燁", "start": "2027-01-08", "end": "2027-01-15", "days": 6, "deliverable": "教材包", "gate": "M1"},
     {"wbs": "5.3", "task": "鑫鬥陣授課 T-10～T-7 演練", "a": "欣燁", "r": "晉杰", "start": "2027-01-19", "end": "2027-01-22", "days": 4, "deliverable": "出席＋演練紀錄", "gate": "M2"},
     {"wbs": "5.4", "task": "鑫鬥陣考核 T-3 與權限簽收", "a": "欣燁", "r": "晉杰", "start": "2027-01-26", "end": "2027-01-28", "days": 3, "deliverable": "考核結果＋權限清單", "gate": "M3"},
-    {"wbs": "5.5", "task": "Go/No-Go 四方簽核與 S1–S7 演練", "a": "建洲", "r": "建洲", "start": "2027-01-26", "end": "2027-01-28", "days": 3, "deliverable": "簽核＋演練紀錄", "gate": "M3"},
+    {"wbs": "5.5", "task": "試營運開服前 S1–S7 綜合演練與核准驗收", "a": "建洲", "r": "建洲", "start": "2027-01-26", "end": "2027-01-28", "days": 3, "deliverable": "S1–S7 演練報告與開服核准紀錄", "gate": "M3"},
     {"wbs": "6.1", "task": "封閉試營運第一批邀請", "a": "欣燁", "r": "欣燁", "start": "2027-01-29", "end": "2027-02-03", "days": 4, "deliverable": "邀請名單＋日報", "gate": "T0"},
     {"wbs": "6.2", "task": "試營運陪跑、每日檢討、放量決策", "a": "欣燁", "r": "晉杰", "start": "2027-01-29", "end": "2027-02-26", "days": 16, "deliverable": "D1/D7 留存報告", "gate": "M5"},
     {"wbs": "6.3", "task": "舊歡樂城名單兩份分流（可發送／待清理）", "a": "欣燁", "r": "晉杰", "start": "2027-02-01", "end": "2027-02-19", "days": 10, "deliverable": "兩份名單＋理由碼", "gate": "M5"},
@@ -292,7 +272,7 @@ WBS_TASKS = [
 
 # 11 個週次排程定義
 WEEKS = [
-    {"id": "W1", "topic": "決策凍結", "name": "第 1 週 (W1) 決策凍結", "badge": "01/04–01/08", "range": "01-04（一）～ 01-08（五）", "start": "2027-01-04", "end": "2027-01-08", "days": "5天", "focus": "Q1–Q19 決策凍結、企劃書送簽、雙平台提審與官網送登白氏（現正進行）", "milestone": "M0 決策凍結 (01-07)", "dep": "無"},
+    {"id": "W1", "topic": "決策凍結", "name": "第 1 週 (W1) 決策凍結", "badge": "01/04–01/08", "range": "01-04（一）～ 01-08（五）", "start": "2027-01-04", "end": "2027-01-08", "days": "5天", "focus": "營運政策定案、企劃書送簽、雙平台與官網送登白氏已就緒", "milestone": "M0 決策凍結 (01-07)", "dep": "無"},
     {"id": "W2", "topic": "法遵與帳號", "name": "第 2 週 (W2) 法遵與帳號", "badge": "01/11–01/15", "range": "01-11（一）～ 01-15（五）", "start": "2027-01-11", "end": "2027-01-15", "days": "5天", "focus": "條款定版、教材 T-14、雙平台審查追蹤、TestFlight 封測發布（建洲）", "milestone": "M1 法遵帳號 (01-15)", "dep": "W1 決策"},
     {"id": "W3", "topic": "雙平台審查衝刺", "name": "第 3 週 (W3) 雙平台審查衝刺", "badge": "01/18–01/22", "range": "01-18（一）～ 01-22（五）", "start": "2027-01-18", "end": "2027-01-22", "days": "5天", "focus": "雙平台審查衝刺、TestFlight 封測演練、客服 SOP 與話術培訓（產品早就凍結完工）", "milestone": "雙平台審查衝刺", "dep": "產品早就凍結"},
     {"id": "W4", "topic": "培訓考核", "name": "第 4 週 (W4) 培訓考核與演練", "badge": "01/25–01/28", "range": "01-25（一）～ 01-28（四）", "start": "2027-01-25", "end": "2027-01-28", "days": "4天", "focus": "雙平台審查核准收尾、考核 T-3、S1–S7 演練、Go/No-Go 簽核", "milestone": "M3 培訓考核完成 (01-28)", "dep": "W3 產品凍結"},
@@ -307,7 +287,7 @@ WEEKS = [
 
 # 10 大里程碑清單
 MILESTONES = [
-    {"id": "M0", "name": "決策凍結", "date": "2027-01-07", "desc": "Q1–Q19 定案、企劃書與政策凍結"},
+    {"id": "M0", "name": "決策凍結", "date": "2027-01-07", "desc": "營運政策定案、企劃書與法規政策凍結"},
     {"id": "M1", "name": "法遵帳號", "date": "2027-01-15", "desc": "條款定版、雙平台組織帳號送件、後台開通"},
     {"id": "M2", "name": "產品早就凍結", "date": "已凍結", "desc": "產品早就凍結好了：遊戲規則、伺服器代碼與防弊機制全數完工", "status": "done"},
     {"id": "M3", "name": "培訓考核", "date": "2027-01-28", "desc": "壓測弱掃、T-3考核認證、Go/No-Go簽核"},
@@ -1210,21 +1190,7 @@ body.presentation-mode .kpi-val { font-size: 34px; }
 
 
 
-    <!-- 四方簽核欄 -->
-    <div class="card" style="margin-bottom: 16px;">
-      <h2 class="card-title">✍️ Go / No-Go 四方主管簽核欄</h2>
-      <p class="card-desc">試營運啟動前（01-28）必須完成四方主管簽名確認</p>
-      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px;" id="signsGrid"></div>
-    </div>
-
-    <!-- 修改紀錄審計 Log -->
-    <div class="card">
-      <h2 class="card-title">📜 操作歷史審計日誌（Audit Log）</h2>
-      <p class="card-desc">最近 50 筆進度與欄位修改紀錄</p>
-      <div id="auditLog" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: var(--mut); max-height: 240px; overflow-y: auto; line-height: 1.6; margin-top: 8px;"></div>
-    </div>
-
-  </section>
+    </section>
 
   <!-- ==================== 頁籤 4：甘特時程表 ==================== -->
   <section id="tab-gantt" class="tab-content" style="display: none;">
@@ -1326,20 +1292,20 @@ try {
 
 // 預填規劃時間與目標日期
 const SECTION_PLAN = {
-  A: ["2027-01-15", "1/5–1/15，法遵定版"],
-  B: ["2027-01-15", "1/5–1/15，帳號申請並行"],
-  C: ["2027-01-22", "1/12–1/22，凍結前每日站會"],
-  D: ["2027-01-22", "1/12–1/22，壓測排 1/20–1/22"],
-  E: ["2027-01-24", "1/15–1/24，規則定版後演練"],
-  F: ["2027-01-24", "1/15–1/24，沙盒先行"],
-  G: ["2027-01-24", "1/15–1/24，話術定版＋排班"],
+  A: ["2027-01-15", "1/5–1/15，法遵條款定版"],
+  B: ["2026-12-31", "官網已好、鄧白氏組織驗證與送登白氏已全數就緒（完工）"],
+  C: ["2026-12-31", "產品早就凍結完工"],
+  D: ["2026-12-31", "研發代碼與伺服器架構全數完工"],
+  E: ["2026-12-31", "隨機配桌與防弊演算法全數完工"],
+  F: ["2026-12-31", "金流串接與點數規格完工演練通過"],
+  G: ["2027-01-20", "1/8–1/20，客服話術定版＋排班"],
   H: ["2027-01-28", "1/15 培訓、1/22 演練、1/26 考核"],
-  I: ["2027-01-29", "1/29 T0 上線，首週每日戰情會"],
+  I: ["2027-01-29", "1/29 T0 雙平台已上架開服試營運"],
   J: ["2027-03-01", "2 月清理、3/1 起分批發送"],
-  K: ["2027-01-29", "雙平台送審核准現正進行中，負責人建洲，最晚一月底前完成核准"],
-  L: ["2027-01-28", "1/26–1/28 演練＋四方簽核"],
-  M: ["2027-01-20", "企劃書 1/10、行銷案 1/15 簽核"],
-  N: ["2027-01-24", "1/20 前指定備援並交接"]
+  K: ["2027-01-26", "試營運前雙平台已全面審查上架完成"],
+  L: ["2027-01-28", "1/26–1/28 試營運開服前情境演練就緒"],
+  M: ["2027-01-20", "企劃書 1/10、名片 1/22"],
+  N: ["2027-01-20", "分工確認與備援名單就緒"]
 };
 
 // 所有程式與工程動作現今已全數完成
@@ -1930,8 +1896,8 @@ function filterByPerson(name) {
   filterChecklist();
 }
 
-// 渲染 Q1–Q19 表單
-function renderQuestions() {
+// 表單已移除
+function renderQuestions() { /* removed */ return;
   const box = document.getElementById("questionsGrid");
   box.innerHTML = DATA.questions.map(q => {
     const val = state.answers[q.id] !== undefined ? state.answers[q.id] : q.preset;
@@ -1953,7 +1919,7 @@ function saveQuestionAnswer(qId, val) {
 }
 
 // 渲染簽核欄
-function renderSigns() {
+function renderSigns() { /* removed */ return;
   const box = document.getElementById("signsGrid");
   const signers = [
     { key: "sign_howard_ceo", label: "Howard（決策拍板簽核）" },
@@ -1984,10 +1950,10 @@ function logAudit(item, field, change) {
   };
   state.log.unshift(record);
   state.log = state.log.slice(0, 100);
-  renderAuditLog();
+  // renderAuditLog removed
 }
 
-function renderAuditLog() {
+function renderAuditLog() { /* removed */ return;
   const el = document.getElementById("auditLog");
   if (!state.log.length) {
     el.innerHTML = "尚無修改紀錄";
@@ -2183,8 +2149,8 @@ window.addEventListener("DOMContentLoaded", () => {
   renderChecklist();
   renderRolesGrid();
   // renderQuestions(); removed as requested
-  renderSigns();
-  renderAuditLog();
+  // renderSigns removed
+  // renderAuditLog removed
 });
 </script>
 </body>
