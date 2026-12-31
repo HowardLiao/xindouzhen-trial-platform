@@ -994,7 +994,6 @@ body.presentation-mode .kpi-val { font-size: 34px; }
   <div class="nav-tabs">
     <button class="tab-btn active" data-tab="weekly" onclick="switchTab('weekly')">🎯 當週當責與戰情總覽</button>
     <button class="tab-btn" data-tab="checklist" onclick="switchTab('checklist')">📋 全案 WBS 檢核表 (159項)</button>
-    <button class="tab-btn" data-tab="governance" onclick="switchTab('governance')">🛡️ 什麼是當責？角色與治理</button>
     <button class="tab-btn" data-tab="gantt" onclick="switchTab('gantt')">📊 甘特時程表</button>
   </div>
 </nav>
@@ -1050,7 +1049,7 @@ body.presentation-mode .kpi-val { font-size: 34px; }
     <div class="accountability-banner" style="margin-bottom: 16px;">
       <div class="ac-header">
         <h3 class="ac-title">💡 專案成功的第一原則：清楚劃分「當責 (A)」與「執行 (R)」</h3>
-        <button class="btn sm ghost" style="color:#fff; border-color:rgba(255,255,255,0.3); background:transparent;" onclick="switchTab('governance')">查看完整 RACI 矩陣與防護建議 ›</button>
+        
       </div>
       <div class="ac-grid">
         <div class="ac-box a">
@@ -1160,37 +1159,7 @@ body.presentation-mode .kpi-val { font-size: 34px; }
     </div>
   </section>
 
-  <!-- ==================== 頁籤 3：什麼是當責？角色與治理 ==================== -->
-  <section id="tab-governance" class="tab-content" style="display: none;">
-    
-    <!-- 當責文化深度說明 -->
-    <div class="card" style="margin-bottom: 16px;">
-      <h2 class="card-title">🛡️ 專案當責體系（RACI Framework）與執行守則</h2>
-      <div style="line-height: 1.7; color: var(--txt); margin-top: 8px; font-size: 13.5px;">
-        <p><b>為什麼我們堅持每項工作只能有 1 位「A 當責者」？</b><br>
-        專案管理最致命的陷阱是「大家都在負責，結果沒人負責」。在鑫鬥陣試營運專案中：
-        </p>
-        <ul style="padding-left: 20px; margin: 6px 0;">
-          <li><b>A 當責（Accountable，唯一主責）</b>：該項目的終極成敗由 A 一人扛起。A 不一定親手做，但必須親自定案標準、盯緊進度、向全案承諾如期驗收。</li>
-          <li><b>R 執行（Responsible，執行交付）</b>：動手產出具體成果（規格書、代碼、審查包、話術庫）。R 產出後需交給 A 檢視通過。</li>
-          <li><b>B 備援（Backup，遞補防線）</b>：主責者遇到病假或突發狀況時，B 必須隨時無縫接管，不允許「因為某人請假而導致專案停擺」。</li>
-          <li><b>驗收閉環標準</b>：勾選「完成」前，必須在「驗收證據」欄填寫佐證（簽核公文、測試通過報告、送審截圖或核准信件），嚴禁口頭交付。</li>
-        </ul>
-      </div>
-
-
-    </div>
-
-    <!-- 16 位角色職責與負荷矩陣看板 -->
-    <div class="card" style="margin-bottom: 16px;">
-      <h2 class="card-title">👥 團隊角色職責矩陣（16 位角色當責與備援）</h2>
-      <p class="card-desc">點擊任一角色卡可快速篩選該員的所有當責與執行工作包</p>
-      <div class="roles-grid" id="rolesGrid" style="margin-top: 12px;"></div>
-    </div>
-
-
-
-    </section>
+  
 
   <!-- ==================== 頁籤 4：甘特時程表 ==================== -->
   <section id="tab-gantt" class="tab-content" style="display: none;">
