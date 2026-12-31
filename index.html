@@ -88,7 +88,14 @@ details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 <div class="gate"><b>正式上線</b><br><span class="meta">2027-04-01（四）</span><div id="cdLaunch" style="font-size:22px;font-weight:700;margin-top:6px">—</div></div>
 <div class="gate"><b>登入 IAM 認證</b><br><span class="meta">所有登入者一律用盛欣 Gmail（Google Workspace <b>@shengxingamers.com</b>）做 IAM／SSO 認證，如 Howard liao.howard@shengxingamers.com；個人 Gmail 拒絕、強制 MFA、依角色群組 RBAC。</span><br><button class="btn ghost" style="margin-top:8px" onclick="showIAM()">查看 IAM 檢核項 D13–D17</button></div>
 </div></section>
-<section class="card"><h2>時程與 WBS</h2>
+<nav id="sheetTabs" style="display:flex;gap:4px;flex-wrap:wrap;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:4px">
+<button data-tab="overview" onclick="showSheet('overview')">總覽</button>
+<button data-tab="checklist" onclick="showSheet('checklist')">檢核表</button>
+<button data-tab="people" onclick="showSheet('people')">人員</button>
+<button data-tab="confirm" onclick="showSheet('confirm')">待確認／簽核</button>
+</nav>
+<style>#sheetTabs button{flex:1;border:0;background:transparent;border-radius:7px;padding:8px 12px;cursor:pointer;font-size:14px;font-weight:500;color:var(--mut)}#sheetTabs button.active{background:#fff;color:var(--txt);box-shadow:0 1px 3px rgba(0,0,0,.12)}</style>
+<section class="card" data-sheet="overview"><h2>時程與 WBS</h2>
 <p class="meta">基準：2027 年 1 月底前開始試營運（建議 T0 = 2027-01-29 週五，避開 01-31 週日）、2027-04-01 正式上線。完整個人及全部 WBS 見 <a href="WBS.md">WBS.md</a>。</p>
 <div class="gates">
 <div class="gate"><b>M0 決策凍結</b><br><span class="meta">2027-01-07</span></div>
@@ -102,19 +109,19 @@ details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 <div class="gate"><b>M8 正式上線</b><br><span class="meta">2027-04-01</span></div>
 <div class="gate"><b>M9 陪跑結束</b><br><span class="meta">2027-04-14</span></div>
 </div></section>
-<section class="card"><h2>Go／No-Go 閘門</h2><div id="gates" class="gates"></div></section>
-<section class="card"><h2>人員切分</h2><div id="people" class="people"></div></section>
-<div class="toolbar">
+<section class="card" data-sheet="overview"><h2>Go／No-Go 閘門</h2><div id="gates" class="gates"></div></section>
+<section class="card" data-sheet="people"><h2>人員切分</h2><div id="people" class="people"></div></section>
+<div class="toolbar" data-sheet="checklist">
 <input id="q" type="search" placeholder="搜尋檢核項目…" style="flex:2;min-width:170px">
 <select id="fPerson"><option value="">依人員（全部）</option></select>
 <select id="fStatus"><option value="">全部狀態</option><option value="todo">未開始</option><option value="doing">進行中</option><option value="done">完成</option><option value="blocked">阻塞</option><option value="na">不適用</option></select>
 <select id="fSection"><option value="">全部章節</option></select>
 <button class="btn" id="copyBtn">複製摘要</button><button class="btn ghost" id="dlBtn">下載 JSON</button><button class="btn ghost" id="resetBtn">重置</button>
 </div>
-<div id="filterStatus" role="status"></div>
-<div id="sections"></div>
-<section class="card"><h2>待確認 Q1–Q19</h2><div id="questions" class="grid"></div></section>
-<section class="card"><h2>簽核</h2><div class="grid" id="signs"></div></section>
+<div id="filterStatus" role="status" data-sheet="checklist"></div>
+<div id="sections" data-sheet="checklist"></div>
+<section class="card" data-sheet="confirm"><h2>待確認 Q1–Q19</h2><div id="questions" class="grid"></div></section>
+<section class="card" data-sheet="confirm"><h2>簽核</h2><div class="grid" id="signs"></div></section>
 <p class="meta">內部文件，含人員姓名；進度保存在此瀏覽器 localStorage。負責人第一次填寫每項時，必須填目標日期與規劃時間，才能標記進行中／完成；勾選完成前請填驗收證據。</p>
 </main></div>
 <script>
@@ -274,5 +281,14 @@ function doLogin(){const v=document.getElementById("loginEmail").value.trim().to
 function updateLoginBtn(){const u=state.answers.loginUser;
  document.getElementById("loginBtn").textContent=u?("已登入："+u):"登入";}
 updateLoginBtn();
+
+function showSheet(name){
+ document.querySelectorAll("[data-sheet]").forEach(el=>{el.style.display=el.dataset.sheet===name?"":"none";});
+ document.querySelectorAll("#sheetTabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
+ document.querySelector("aside").style.display=name==="checklist"?"":"none";
+ document.querySelector(".layout").style.gridTemplateColumns=name==="checklist"?"":"1fr";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+showSheet("overview");
 render();
 </script></body></html>
