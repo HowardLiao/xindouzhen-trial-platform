@@ -352,7 +352,7 @@ function countdown(id,date){const el=document.getElementById(id);if(!el)return;
 countdown("cdTrial","2027-01-29");countdown("cdLaunch","2027-04-01");
 let frappeGantt=null;
 function initGantt(){if(frappeGantt||typeof Gantt==="undefined")return;
- frappeGantt=new Gantt("#frappeGantt",__GANTT_TASKS__,{view_mode:"Week",language:"zh",bar_height:22,padding:14,
+ frappeGantt=new Gantt("#frappeGantt",__GANTT_TASKS__,{view_mode:"Month",language:"zh",bar_height:18,padding:10,column_width:90,
   custom_popup_html:t=>`<div style="padding:8px 10px;font-size:13px"><b>${t.name}</b><br>${t._start.toISOString().slice(0,10)} – ${t._end.toISOString().slice(0,10)}</div>`});}
 function ganttView(m){initGantt();if(frappeGantt)frappeGantt.change_view_mode(m);}
 
