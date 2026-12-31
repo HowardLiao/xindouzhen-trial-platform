@@ -196,8 +196,8 @@ function render(){
   shown.map(i=>{const v=itemState(i.id);return `<div class="item ${v.status==="done"?"done":""}" data-item="${i.id}">
    <div class="row"><input type="checkbox" ${v.status==="done"?"checked":""} onchange="setItem('${i.id}','status',this.checked?'done':'todo')">
    <div><span class="id">${i.id}</span><span class="t">${esc(i.title)}</span>
-   <div class="meta">A ${esc(role(i.a).label)}${role(i.a).label!==role(i.a).name?`（${esc(role(i.a).name)}）`:""}・R ${esc(role(i.r).label)}${role(i.r).label!==role(i.r).name?`（${esc(role(i.r).name)}）`:""}${v.due||v.planned?`・目標 ${esc(v.due||"未填")}・規劃 ${esc(v.planned||"未填")}`:""}</div></div></div>
-   <details ${v.owner||v.due||v.planned||v.evidence?"open":""}><summary>填寫狀態／負責人／日期／證據</summary>
+   <div class="meta">當責 ${esc(role(i.a).name)}・截止 ${esc(v.due||"未填")}</div></div></div>
+   <details><summary>詳情 ›</summary>
    <div class="grid">
     <label>狀態<select onchange="setItem('${i.id}','status',this.value)">
      ${[["todo","未開始"],["doing","進行中"],["done","完成"],["blocked","阻塞"],["na","不適用"]].map(([x,t])=>`<option value="${x}" ${v.status===x?"selected":""}>${t}</option>`).join("")}</select></label>
