@@ -119,7 +119,8 @@ details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 <img class="company-logo" alt="HZ 公司 Logo" src="__HZ__" style="width:56px;height:56px">
 <div style="display:flex;justify-content:center;align-items:center;gap:10px;margin-top:12px"><img class="game-logo" alt="鬥陣聯盟 遊戲 Logo" src="__GAME__"><h1>鑫鬥陣試營運當責平台</h1></div>
 <p class="meta" style="margin:10px 0 18px">登入 IAM 認證<br>所有登入者一律用盛欣 Gmail（Google Workspace）<br>僅允許 <b>@shengxingamers.com</b> 帳號，個人 Gmail 拒絕登入</p>
-<label style="text-align:left">公司信箱<input id="loginEmail" type="email" placeholder="name@shengxingamers.com" style="width:100%"></label>
+<label style="text-align:left">帳號（公司信箱）<input id="loginEmail" type="email" autocomplete="username" placeholder="name@shengxingamers.com" style="width:100%"></label>
+<label style="text-align:left;margin-top:10px">密碼<input id="loginPwd" type="password" autocomplete="current-password" placeholder="請輸入密碼" style="width:100%"></label>
 <div id="loginMsg" class="planMsg"></div>
 <button class="btn" style="width:100%;margin-top:14px;padding:10px" onclick="doLogin()">使用 Google 登入（盛欣 Gmail SSO）</button>
 <button class="btn ghost" style="width:100%;margin-top:8px" onclick="closeLogin()">返回檢核表</button>
@@ -332,6 +333,9 @@ function closeLogin(){document.getElementById("loginScreen").style.display="none
 function doLogin(){const v=document.getElementById("loginEmail").value.trim().toLowerCase();
  const msg=document.getElementById("loginMsg");
  if(!v.endsWith("@shengxingamers.com")){msg.textContent="僅允許 @shengxingamers.com 公司信箱登入，個人 Gmail 已拒絕。";msg.classList.add("show");return;}
+ const pwd=document.getElementById("loginPwd").value;
+ if(!pwd){msg.textContent="請輸入密碼。";msg.classList.add("show");return;}
+ document.getElementById("loginPwd").value="";
  msg.classList.remove("show");
  state.answers.loginUser=v;save();updateLoginBtn();closeLogin();
  alert("已以 "+v+" 登入（示範畫面；正式環境將串接 Google Workspace SSO＋MFA）。");}
