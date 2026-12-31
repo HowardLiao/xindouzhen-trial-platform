@@ -53,57 +53,90 @@ html = r"""<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>鑫鬥陣試營運當責平台</title>
 <style>
-:root{--bg:#14101f;--card:#211a33;--line:#3d3358;--txt:#f3efff;--mut:#b9aede;--acc:#ff7a1a;--gold:#ffc233;--ok:#2ecc71;--bad:#ff5252;--warn:#ffb020}
-*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--txt)}
-header{position:relative;padding:22px 18px;background:linear-gradient(135deg,#2a1450,#571b6e 55%,#8a1c1c);text-align:center}
-.company-logo{position:absolute;top:16px;left:16px;width:76px;height:76px;object-fit:contain;border-radius:16px;background:#fff}
-.logos{display:flex;justify-content:center;align-items:center;gap:18px}.logos img{width:92px;height:92px;object-fit:contain;border-radius:18px;background:#fff}
-.title-row{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
-.game-logo{width:64px;height:64px;object-fit:contain;border-radius:14px;background:#fff}
-h1{margin:12px 0 4px;font-size:clamp(26px,5vw,42px);letter-spacing:2px}.sub{color:#ffe9c9;margin:0}
-main{max-width:1180px;margin:auto;padding:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
-.gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.gate{border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
-.dot{width:16px;height:16px;border-radius:50%;display:inline-block;background:var(--warn)}.gate.go .dot{background:var(--ok)}.gate.no .dot{background:var(--bad)}
-.toolbar{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5;display:flex;flex-wrap:wrap;gap:8px}
-input,select,textarea{background:#17122a;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px}
-button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;font-weight:700}
-.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.person{border:1px solid var(--line);border-radius:10px;padding:12px}
-.tag{display:inline-block;background:#3a2a63;border-radius:20px;padding:2px 9px;font-size:12px;margin:2px}.hot{background:#7a1f1f}.warm{background:#7a5410}
-.bar{height:10px;background:#17122a;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--gold))}
-.item{border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0}.item.done{opacity:.75}.meta{color:var(--mut);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:8px}label{font-size:12px;color:var(--mut);display:block}
-.redline{border-left:5px solid var(--bad)}a{color:var(--gold)}
-#filterStatus{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:#3a2a63;border:1px solid var(--gold);border-radius:10px;padding:10px 14px;margin:10px 0;scroll-margin-top:76px}
-#filterStatus.show{display:flex}#filterStatus b{color:var(--gold)}
-button.personBtn.active{background:var(--gold);color:#241a00;outline:2px solid #fff}
-#sections{scroll-margin-top:76px}.empty{border:1px dashed var(--line);border-radius:10px;padding:22px;text-align:center;color:var(--mut)}
-input.invalid{border-color:var(--bad);outline:2px solid var(--bad)}.planMsg{color:var(--bad);font-size:13px;margin-top:6px;display:none}.planMsg.show{display:block}
-.req{color:var(--gold)}
-@media(max-width:640px){.logos img{width:68px;height:68px}.company-logo{width:52px;height:52px;top:12px;left:12px}.game-logo{width:48px;height:48px}}
+:root{--bg:#fafafa;--card:#fff;--line:#e4e4e7;--txt:#09090b;--mut:#71717a;--acc:#18181b;--ok:#16a34a;--bad:#dc2626;--warn:#d97706;--soft:#f4f4f5;--radius:8px}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--txt);font-size:14px;line-height:1.5}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1280px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.company-logo{width:40px;height:40px;object-fit:contain;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.game-logo{width:36px;height:36px;object-fit:contain;border-radius:var(--radius);background:#fff}
+h1{font-size:17px;font-weight:600;margin:0;letter-spacing:.02em}.sub{color:var(--mut);font-size:12px;margin:0}
+.spacer{flex:1}.btn{background:var(--acc);color:#fff;border:1px solid var(--acc);border-radius:6px;padding:7px 12px;cursor:pointer;font-size:13px;font-weight:500}
+.btn.ghost{background:#fff;color:var(--txt);border-color:var(--line)}.btn:hover{opacity:.85}
+.layout{max-width:1280px;margin:auto;display:grid;grid-template-columns:232px 1fr;gap:16px;padding:16px;align-items:start}
+aside{position:sticky;top:68px;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{font-size:14px;font-weight:600;margin:0 0 10px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;justify-content:space-between;gap:8px;text-align:left;background:none;border:0;border-radius:6px;padding:7px 9px;cursor:pointer;font-size:13px;color:var(--txt)}
+.nav button:hover{background:var(--soft)}.nav button.active{background:var(--acc);color:#fff}
+.nav .cnt{color:var(--mut);font-size:12px}.nav button.active .cnt{color:#d4d4d8}
+main{display:flex;flex-direction:column;gap:12px;min-width:0}
+.gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
+.gate{border:1px solid var(--line);border-radius:var(--radius);padding:10px}
+.gate b{font-size:13px}.dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--warn);margin-right:6px}
+.gate.go .dot{background:var(--ok)}.gate.no .dot{background:var(--bad)}
+.meta{color:var(--mut);font-size:12px}
+.bar{height:6px;background:var(--soft);border-radius:99px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--acc)}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
+.person{border:1px solid var(--line);border-radius:var(--radius);padding:10px}
+.person b{font-size:13px}.badge{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px;padding:1px 8px;font-size:11px;font-weight:500;background:#fff;margin:2px 2px 0 0}
+.badge.dark{background:var(--acc);color:#fff;border-color:var(--acc)}
+.personBtn{margin-top:8px;width:100%;background:#fff;border:1px solid var(--line);border-radius:6px;padding:5px;cursor:pointer;font-size:12px}
+.personBtn.active{background:var(--acc);color:#fff}
+.toolbar{position:sticky;top:61px;z-index:10;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:8px}
+input,select,textarea{background:#fff;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:7px 10px;font-size:13px;font-family:inherit}
+input:focus,select:focus{outline:2px solid #a1a1aa;outline-offset:0}
+#filterStatus{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:9px 12px;scroll-margin-top:120px}
+#filterStatus.show{display:flex}
+.sec-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sec-head .bar{flex:1;min-width:120px}
+.item{border-top:1px solid var(--line);padding:10px 2px}
+.item.done .t{color:var(--mut);text-decoration:line-through}
+.item .row{display:flex;gap:10px;align-items:flex-start}
+.item input[type=checkbox]{width:16px;height:16px;margin-top:2px;accent-color:var(--acc)}
+.t{font-weight:500}.id{color:var(--mut);font-size:12px;font-weight:600;margin-right:6px}
+details{margin:6px 0 0 26px}summary{cursor:pointer;color:var(--mut);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:8px}
+label{font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+.req{color:var(--bad)}
+input.invalid{border-color:var(--bad);outline:2px solid #fecaca}
+.planMsg{color:var(--bad);font-size:12px;margin-top:6px;display:none}.planMsg.show{display:block}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--mut);background:#fff}
+.redline{border-left:3px solid var(--bad)}.redline ul{margin:0;padding-left:18px;color:#3f3f46}
+details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
+@media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static}.nav{flex-direction:row;flex-wrap:wrap}.toolbar{top:57px}.sub{display:none}}
 </style></head><body>
-<header><img class="company-logo" alt="HZ 公司 Logo" src="__HZ__">
-<div class="title-row"><img class="game-logo" alt="鬥陣聯盟 遊戲 Logo" src="__GAME__"><h1>鑫鬥陣試營運當責平台</h1></div><p class="sub">棋牌線上平台試營運檢核表・誰當責、誰執行、誰備援，一眼看清</p></header>
-<main>
-<section class="card"><h2>Go／No-Go 閘門</h2><div id="gates" class="gates"></div><p id="overall"></p></section>
-<section class="card redline"><h2>法遵紅線</h2><ul>
+<header class="topbar"><div class="topbar-in">
+<img class="company-logo" alt="HZ 公司 Logo" src="__HZ__">
+<img class="game-logo" alt="鬥陣聯盟 遊戲 Logo" src="__GAME__">
+<div><h1>鑫鬥陣試營運當責平台</h1><p class="sub">棋牌線上平台試營運檢核表・誰當責、誰執行、誰備援</p></div>
+<div class="spacer"></div><span id="overall" class="badge dark"></span>
+</div></header>
+<div class="layout">
+<aside>
+<section class="card"><h2>章節</h2><nav class="nav" id="sideNav"></nav></section>
+<details class="card redline"><summary>法遵紅線</summary><ul>
 <li>娛樂定位；點數不可兌現、不可轉讓，禁止私下交易與幣商回收。</li>
 <li>代理／推廣伙伴不以玩家輸贏抽成，不經手現金兌換。</li>
 <li>玩家溝通管道建站外不等於免責：官方經營仍須版規、巡查、刪文停權並留紀錄。</li>
-<li>未滿18歲不得參與；行銷名單已退訂者永久排除。</li></ul></section>
-<section class="card"><h2>人員切分：誰當責、誰執行、誰備援</h2><div id="people" class="people"></div></section>
+<li>未滿18歲不得參與；行銷名單已退訂者永久排除。</li></ul></details>
+</aside>
+<main>
+<section class="card"><h2>Go／No-Go 閘門</h2><div id="gates" class="gates"></div></section>
+<section class="card"><h2>人員切分</h2><div id="people" class="people"></div></section>
 <div class="toolbar">
-<input id="q" type="search" placeholder="搜尋檢核項目…" style="flex:2;min-width:180px">
-<select id="fPerson"><option value="">依人員看（全部）</option></select>
+<input id="q" type="search" placeholder="搜尋檢核項目…" style="flex:2;min-width:170px">
+<select id="fPerson"><option value="">依人員（全部）</option></select>
 <select id="fStatus"><option value="">全部狀態</option><option value="todo">未開始</option><option value="doing">進行中</option><option value="done">完成</option><option value="blocked">阻塞</option><option value="na">不適用</option></select>
 <select id="fSection"><option value="">全部章節</option></select>
-<button id="copyBtn">複製進度摘要</button><button id="dlBtn">下載 JSON</button><button id="resetBtn">重置進度</button>
+<button class="btn" id="copyBtn">複製摘要</button><button class="btn ghost" id="dlBtn">下載 JSON</button><button class="btn ghost" id="resetBtn">重置</button>
 </div>
 <div id="filterStatus" role="status"></div>
 <div id="sections"></div>
 <section class="card"><h2>待確認 Q1–Q19</h2><div id="questions" class="grid"></div></section>
 <section class="card"><h2>簽核</h2><div class="grid" id="signs"></div></section>
 <p class="meta">內部文件，含人員姓名；進度保存在此瀏覽器 localStorage。負責人第一次填寫每項時，必須填目標日期與規劃時間，才能標記進行中／完成；勾選完成前請填驗收證據。</p>
-</main>
+</main></div>
 <script>
 const DATA=__DATA__;
 const KEY="xindouzhen-trial-checklist-v1";
@@ -112,20 +145,25 @@ state.items=state.items||{}; state.answers=state.answers||{};
 const role=k=>DATA.roles.find(r=>r.key===k);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){alert("進度儲存失敗（瀏覽器儲存空間不足或被封鎖）");}};
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-// people
-const counts={}; DATA.roles.forEach(r=>counts[r.name]={a:0,r:0,roles:[]});
-DATA.roles.forEach(r=>counts[r.name].roles.push(r.label));
-DATA.items.forEach(it=>{counts[role(it.a).name].a++;counts[role(it.r).name].r++;});
-document.getElementById("people").innerHTML=DATA.roles.map(r=>`<div class="person"><b>${esc(r.label)}</b><br>${esc(r.name)} <span class="meta">備援 ${esc(r.backup)}</span><br><span class="tag">A ${DATA.items.filter(i=>i.a===r.key).length}</span><span class="tag">R ${DATA.items.filter(i=>i.r===r.key).length}</span>
-<button class="personBtn" data-person="${esc(r.name)}">只看此人</button></div>`).join("")+
-Object.entries(counts).filter(([n,c])=>c.roles.length>1).map(([n,c])=>`<div class="person"><b>${esc(n)}</b> 兼 ${c.roles.length} 角<br><span class="tag ${c.roles.length>=6?"hot":c.roles.length>=3?"warm":""}">A ${c.a}／R ${c.r}</span><div class="meta">${c.roles.join("、")}</div><button class="personBtn" data-person="${esc(n)}">只看此人</button></div>`).join("");
+document.getElementById("people").innerHTML=DATA.roles.map(r=>`<div class="person"><b>${esc(r.label)}</b><br>${esc(r.name)} <span class="meta">備援 ${esc(r.backup)}</span><br><span class="badge">A ${DATA.items.filter(i=>i.a===r.key).length}</span><span class="badge">R ${DATA.items.filter(i=>i.r===r.key).length}</span>
+<button class="personBtn" data-person="${esc(r.name)}">只看此人</button></div>`).join("");
 document.querySelectorAll(".personBtn").forEach(b=>b.addEventListener("click",()=>filterPerson(b.dataset.person)));
 const fp=document.getElementById("fPerson");
 [...new Set(DATA.roles.map(r=>r.name))].forEach(n=>fp.innerHTML+=`<option>${esc(n)}</option>`);
 const fs=document.getElementById("fSection");
 DATA.sections.forEach(s=>fs.innerHTML+=`<option value="${s.id}">${s.id}. ${esc(s.title)}</option>`);
+function itemState(id){return state.items[id]||{status:"todo",owner:"",evidence:"",due:"",planned:""};}
+function renderNav(){
+ const sec=fs.value;
+ document.getElementById("sideNav").innerHTML=
+ `<button data-sec="" class="${!sec?"active":""}"><span>全部章節</span><span class="cnt">${DATA.items.filter(i=>["done","na"].includes(itemState(i.id).status)).length}／${DATA.items.length}</span></button>`+
+ DATA.sections.map(s=>{const all=DATA.items.filter(i=>i.section===s.id);
+  const done=all.filter(i=>["done","na"].includes(itemState(i.id).status)).length;
+  return `<button data-sec="${s.id}" class="${sec===s.id?"active":""}"><span>${s.id}. ${esc(s.title)}</span><span class="cnt">${done}／${all.length}</span></button>`;}).join("");
+ document.querySelectorAll("#sideNav button").forEach(b=>b.onclick=()=>{fs.value=b.dataset.sec;render();
+  document.getElementById("filterStatus").scrollIntoView({behavior:"smooth",block:"start"});});
+}
 function filterPerson(n){
-  // 再點同一人 = 取消篩選；點「只看此人」先清掉其他篩選，避免被搜尋/狀態/章節擋住看不到
   const target=(fp.value===n)?"":n;
   document.getElementById("q").value="";document.getElementById("fStatus").value="";fs.value="";
   fp.value=target;render();
@@ -135,7 +173,6 @@ function clearFilters(){
   document.getElementById("q").value="";document.getElementById("fStatus").value="";fs.value="";fp.value="";
   render();document.getElementById("filterStatus").scrollIntoView({behavior:"smooth",block:"start"});
 }
-function itemState(id){return state.items[id]||{status:"todo",owner:"",evidence:"",due:"",planned:""};}
 function render(){
  const q=document.getElementById("q").value.trim(),person=fp.value,st=document.getElementById("fStatus").value,sec=fs.value;
  document.getElementById("sections").innerHTML=DATA.sections.map(s=>{
@@ -147,12 +184,12 @@ function render(){
     return (!sec||sec===s.id)&&(!st||v.status===st)&&(!person||role(i.a).name===person||role(i.r).name===person)
       &&(!q||(i.id+i.title+role(i.a).label+role(i.r).label).includes(q));});
   if(!shown.length)return"";
-  return `<section class="card"><h2>${s.id}. ${esc(s.title)}</h2><div class="bar"><i style="width:${pct}%"></i></div>
-  <p class="meta">完成 ${done}／${all.length}（${pct}%）・閘門：${esc(s.gate)}</p>`+
+  return `<section class="card" style="margin-bottom:12px"><div class="sec-head"><h2 style="margin:0">${s.id}. ${esc(s.title)}</h2><span class="badge">${esc(s.gate)}</span><div class="bar"><i style="width:${pct}%"></i></div><span class="meta">${done}／${all.length}（${pct}%）</span></div>`+
   shown.map(i=>{const v=itemState(i.id);return `<div class="item ${v.status==="done"?"done":""}" data-item="${i.id}">
-   <label style="font-size:15px;color:var(--txt)"><input type="checkbox" ${v.status==="done"?"checked":""} onchange="setItem('${i.id}','status',this.checked?'done':'todo')">
-   <b>${i.id}</b> ${esc(i.title)}</label>
-   <div class="meta">A 當責：${esc(role(i.a).label)}（${esc(role(i.a).name)}）・R 執行：${esc(role(i.r).label)}（${esc(role(i.r).name)}）${v.due||v.planned?`・目標日期：${esc(v.due||"未填")}・規劃時間：${esc(v.planned||"未填")}`:""}</div>
+   <div class="row"><input type="checkbox" ${v.status==="done"?"checked":""} onchange="setItem('${i.id}','status',this.checked?'done':'todo')">
+   <div><span class="id">${i.id}</span><span class="t">${esc(i.title)}</span>
+   <div class="meta">A ${esc(role(i.a).label)}（${esc(role(i.a).name)}）・R ${esc(role(i.r).label)}（${esc(role(i.r).name)}）${v.due||v.planned?`・目標 ${esc(v.due||"未填")}・規劃 ${esc(v.planned||"未填")}`:""}</div></div></div>
+   <details ${v.owner||v.due||v.planned||v.evidence?"open":""}><summary>填寫狀態／負責人／日期／證據</summary>
    <div class="grid">
     <label>狀態<select onchange="setItem('${i.id}','status',this.value)">
      ${[["todo","未開始"],["doing","進行中"],["done","完成"],["blocked","阻塞"],["na","不適用"]].map(([x,t])=>`<option value="${x}" ${v.status===x?"selected":""}>${t}</option>`).join("")}</select></label>
@@ -160,7 +197,7 @@ function render(){
     <label>目標日期 <span class="req">＊必填</span><input class="f-due" type="date" value="${esc(v.due)}" oninput="saveField('${i.id}','due',this.value);this.classList.remove('invalid')"></label>
     <label>規劃時間 <span class="req">＊必填</span><input class="f-planned" value="${esc(v.planned||"")}" placeholder="例：4 小時／3 天" oninput="saveField('${i.id}','planned',this.value);this.classList.remove('invalid')"></label>
     <label>驗收證據<input value="${esc(v.evidence)}" placeholder="文件／連結／紀錄" oninput="saveField('${i.id}','evidence',this.value)"></label>
-   </div><div class="planMsg">負責人第一次填寫時，必須填「目標日期」與「規劃時間」，填好才能標記進行中／完成。</div></div>`;}).join("")+"</section>";}).join("");
+   </div><div class="planMsg">負責人第一次填寫時，必須填「目標日期」與「規劃時間」，填好才能標記進行中／完成。</div></details></div>`;}).join("")+"</section>";}).join("");
  const shownCount=document.querySelectorAll("#sections .item").length;
  if(!shownCount)document.getElementById("sections").innerHTML='<div class="empty">目前篩選條件下沒有項目。請清除篩選或調整搜尋。</div>';
  const stEl=document.getElementById("fStatus"),secName=sec?DATA.sections.find(s=>s.id===sec).title:"";
@@ -169,11 +206,11 @@ function render(){
  if(sec)parts.push(`章節：${esc(sec)}. ${esc(secName)}`);
  const box=document.getElementById("filterStatus");
  box.className=parts.length?"show":"";box.id="filterStatus";
- box.innerHTML=parts.length?`<span>目前篩選：${parts.join("・")}，共顯示 <b>${shownCount}</b>／${DATA.items.length} 項</span><button onclick="clearFilters()">清除篩選，顯示全部 ${DATA.items.length} 項</button>`:"";
+ box.innerHTML=parts.length?`<span>目前篩選：${parts.join("・")}，共顯示 <b>${shownCount}</b>／${DATA.items.length} 項</span><button class="btn ghost" onclick="clearFilters()">清除篩選，顯示全部 ${DATA.items.length} 項</button>`:"";
  document.querySelectorAll(".personBtn").forEach(b=>{
    const on=person&&b.dataset.person===person;b.classList.toggle("active",!!on);
    b.textContent=on?"取消只看此人":"只看此人";b.setAttribute("aria-pressed",on?"true":"false");});
- renderGates();
+ renderGates();renderNav();
 }
 function renderGates(){
  const gates=[...new Set(DATA.sections.map(s=>s.gate))];
@@ -183,7 +220,7 @@ function renderGates(){
   const done=its.filter(i=>["done","na"].includes(itemState(i.id).status)).length;
   const cls=blocked?"no":done===its.length?"go":"";
   const txt=blocked?"NO-GO 阻塞":done===its.length?"GO":"尚未達 Go";
-  return `<div class="gate ${cls}"><span class="dot"></span><br><b>${esc(g)}</b><br>${txt}<br><span class="meta">${done}／${its.length}</span></div>`;}).join("");
+  return `<div class="gate ${cls}"><span class="dot"></span><b>${esc(g)}</b><br><span class="meta">${txt}・${done}／${its.length}</span></div>`;}).join("");
  const total=DATA.items.length,done=DATA.items.filter(i=>["done","na"].includes(itemState(i.id).status)).length;
  document.getElementById("overall").textContent=`總進度 ${done}／${total}（${Math.round(done/total*100)}%）`;
 }
@@ -192,10 +229,11 @@ function checkPlan(id,fromOwner){
   const v=itemState(id),missing=[];
   if(!v.due)missing.push("目標日期");if(!(v.planned||"").trim())missing.push("規劃時間");
   if(!missing.length)return true;
-  if(fromOwner&&!(v.owner||"").trim())return true; // 還沒填負責人不擋
-  render(); // 先還原勾選/狀態下拉
+  if(fromOwner&&!(v.owner||"").trim())return true;
+  render();
   const box=document.querySelector(`[data-item="${id}"]`);
-  if(box){if(!v.due)box.querySelector(".f-due").classList.add("invalid");
+  if(box){box.querySelector("details").open=true;
+    if(!v.due)box.querySelector(".f-due").classList.add("invalid");
     if(!(v.planned||"").trim())box.querySelector(".f-planned").classList.add("invalid");
     box.querySelector(".planMsg").classList.add("show");
     box.scrollIntoView({behavior:"smooth",block:"center"});}
@@ -209,9 +247,9 @@ function setItem(id,k,v){
 ["q","fPerson","fStatus","fSection"].forEach(id=>{const el=document.getElementById(id);
   el.addEventListener("input",render);el.addEventListener("change",render);});
 document.getElementById("questions").innerHTML=DATA.questions.map(x=>
- `<label>${x.id} ${esc(x.label)}<input style="width:100%" value="${esc(state.answers[x.id]??x.preset)}" oninput="state.answers['${x.id}']=this.value;save()"></label>`).join("");
+ `<label>${x.id} ${esc(x.label)}<input value="${esc(state.answers[x.id]??x.preset)}" oninput="state.answers['${x.id}']=this.value;save()"></label>`).join("");
 document.getElementById("signs").innerHTML=["吳總經理（老闆／數位行銷簽核）","Howard（法遵）","欣燁（營運／客服當責）","建洲（金流／上架）"].map((n,i)=>
- `<label>${n}<input style="width:100%" placeholder="簽名／日期" value="${esc(state.answers["sign"+i]||"")}" oninput="state.answers['sign${i}']=this.value;save()"></label>`).join("");
+ `<label>${n}<input placeholder="簽名／日期" value="${esc(state.answers["sign"+i]||"")}" oninput="state.answers['sign${i}']=this.value;save()"></label>`).join("");
 function summary(){
  const lines=["鑫鬥陣試營運當責平台｜進度摘要"];
  DATA.sections.forEach(s=>{const a=DATA.items.filter(i=>i.section===s.id);
