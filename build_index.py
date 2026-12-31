@@ -160,6 +160,7 @@ details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 <div class="gate"><b>M8 正式上線</b><br><span class="meta">2027-04-01</span></div>
 <div class="gate"><b>M9 陪跑結束</b><br><span class="meta">2027-04-14</span></div>
 </div></section>
+<section class="card" data-sheet="wbs"><h2>WBS 時間表（甘特圖）</h2><div style="overflow-x:auto">__GANTT__</div><p class="meta">灰色帶＝例假日（春節 2/4–2/10、228 補假 3/1、清明 4/5–4/6）；紅線＝試營運 1/29、正式上線 4/1。</p></section>
 <section class="card" data-sheet="wbs"><h2>全部 WBS</h2><div style="overflow-x:auto">__WBS_TABLE__</div></section>
 <section class="card" data-sheet="wbs"><h2>個人 WBS</h2>__WBS_PERSONAL__</section>
 <section class="card" data-sheet="overview"><h2>Go／No-Go 閘門</h2><div id="gates" class="gates"></div></section>
@@ -374,6 +375,19 @@ def tbl(rs):
         tag="th" if i==0 else "td"
         out.append("<tr>"+"".join(f'<{tag} style="border:1px solid var(--line);padding:4px 8px;text-align:left">{c}</{tag}>' for c in cells)+"</tr>")
     return "".join(out)+"</table>"
+import datetime as _dt
+_t0,_t1=_dt.date(2027,1,4),_dt.date(2027,4,14);_span=(_t1-_t0).days
+def _pct(d): return round((d-_t0).days/_span*100,2)
+_g=['<div style="min-width:760px;font-size:11px">']
+for _a,_b,_c in [(_dt.date(2027,2,4),_dt.date(2027,2,10),"#e4e4e7"),(_dt.date(2027,3,1),_dt.date(2027,3,1),"#e4e4e7"),(_dt.date(2027,4,5),_dt.date(2027,4,6),"#e4e4e7")]:
+    _g.append(f'<div style="position:relative;height:0"><div style="position:absolute;left:calc(190px + (100% - 190px)*{_pct(_a)/100});width:calc((100% - 190px)*{(_b-_a).days+1}/{_span});top:0;height:999px;background:{_c};opacity:.55;z-index:0"></div></div>')
+for _r in rows[11:]:
+    _c=[x.strip() for x in _r.strip("|").split("|")]
+    if len(_c)<7 or not _c[4][:2].isdigit(): continue
+    _a=_dt.date(2027,int(_c[4][:2]),int(_c[4][3:]));_b=_dt.date(2027,int(_c[5][:2]),int(_c[5][3:]))
+    _g.append(f'<div style="display:flex;align-items:center;gap:8px;padding:1.5px 0;position:relative;z-index:1"><span style="width:182px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{_c[0]} {_c[1]}</span><span style="flex:1;position:relative;height:12px"><span style="position:absolute;left:{_pct(_a)}%;width:{max((_b-_a).days+1,1)/_span*100}%;height:12px;border-radius:3px;background:#18181b"></span></span><span style="width:118px;flex:none;color:var(--mut)">{_c[4]}–{_c[5]}・{_c[6]}天</span></div>')
+_g.append("</div>")
+html=html.replace("__GANTT__","".join(_g))
 html=html.replace("__WBS_TABLE__",tbl(rows[10:]))
 pers=wbs.split("## 個人 WBS")[1].split("## ")[0]
 ph=[]
