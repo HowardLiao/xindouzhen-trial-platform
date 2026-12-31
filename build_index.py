@@ -110,8 +110,19 @@ details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 <img class="company-logo" alt="HZ 公司 Logo" src="__HZ__">
 <img class="game-logo" alt="鬥陣聯盟 遊戲 Logo" src="__GAME__">
 <div><h1>鑫鬥陣試營運當責平台</h1><p class="sub">棋牌線上平台試營運檢核表・誰當責、誰執行、誰備援</p></div>
-<div class="spacer"></div><span id="overall" class="badge dark"></span>
+<div class="spacer"></div><span id="overall" class="badge dark"></span><button class="btn" id="loginBtn" onclick="openLogin()">登入</button>
 </div></header>
+<div id="loginScreen" style="display:none;position:fixed;inset:0;z-index:50;background:var(--bg);align-items:center;justify-content:center;padding:16px">
+<div class="card" style="width:min(400px,100%);text-align:center;padding:28px">
+<img class="company-logo" alt="HZ 公司 Logo" src="__HZ__" style="width:56px;height:56px">
+<div style="display:flex;justify-content:center;align-items:center;gap:10px;margin-top:12px"><img class="game-logo" alt="鬥陣聯盟 遊戲 Logo" src="__GAME__"><h1>鑫鬥陣試營運當責平台</h1></div>
+<p class="meta" style="margin:10px 0 18px">登入 IAM 認證<br>所有登入者一律用盛欣 Gmail（Google Workspace）<br>僅允許 <b>@shengxingamers.com</b> 帳號，個人 Gmail 拒絕登入</p>
+<label style="text-align:left">公司信箱<input id="loginEmail" type="email" placeholder="name@shengxingamers.com" style="width:100%"></label>
+<div id="loginMsg" class="planMsg"></div>
+<button class="btn" style="width:100%;margin-top:14px;padding:10px" onclick="doLogin()">使用 Google 登入（盛欣 Gmail SSO）</button>
+<button class="btn ghost" style="width:100%;margin-top:8px" onclick="closeLogin()">返回檢核表</button>
+<p class="meta" style="margin-top:14px">強制 MFA 兩步驟驗證・依角色群組 RBAC・登入稽核 log<br>正式環境串接 Google Workspace SSO 後啟用</p>
+</div></div>
 <div class="layout">
 <aside>
 <section class="card"><h2>章節</h2><nav class="nav" id="sideNav"></nav></section>
@@ -302,6 +313,18 @@ function countdown(id,date){const el=document.getElementById(id);if(!el)return;
   el.textContent=`倒數 ${d} 天 ${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(sec).padStart(2,"0")}`;};
  tick();setInterval(tick,1000);}
 countdown("cdTrial","2027-01-29");countdown("cdLaunch","2027-04-01");
+
+function openLogin(){document.getElementById("loginScreen").style.display="flex";}
+function closeLogin(){document.getElementById("loginScreen").style.display="none";}
+function doLogin(){const v=document.getElementById("loginEmail").value.trim().toLowerCase();
+ const msg=document.getElementById("loginMsg");
+ if(!v.endsWith("@shengxingamers.com")){msg.textContent="僅允許 @shengxingamers.com 公司信箱登入，個人 Gmail 已拒絕。";msg.classList.add("show");return;}
+ msg.classList.remove("show");
+ state.answers.loginUser=v;save();updateLoginBtn();closeLogin();
+ alert("已以 "+v+" 登入（示範畫面；正式環境將串接 Google Workspace SSO＋MFA）。");}
+function updateLoginBtn(){const u=state.answers.loginUser;
+ document.getElementById("loginBtn").textContent=u?("已登入："+u):"登入";}
+updateLoginBtn();
 render();
 </script></body></html>
 """
