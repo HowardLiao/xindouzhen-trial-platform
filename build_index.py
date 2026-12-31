@@ -171,7 +171,7 @@ details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 </div></section>
 <section class="card" data-sheet="wbs"><h2>WBS 時間表（Frappe Gantt）</h2>
 <div style="display:flex;gap:6px;margin-bottom:8px"><button class="btn ghost" onclick="ganttView('Day')">日</button><button class="btn ghost" onclick="ganttView('Week')">週</button><button class="btn ghost" onclick="ganttView('Month')">月</button></div>
-<div style="overflow-x:auto"><svg id="frappeGantt"></svg></div>
+<div style="overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:8px"><svg id="frappeGantt"></svg></div>
 <p class="meta">例假日已排除：元旦 1/1、春節 2/4–2/10、228 補假 3/1、清明 4/5–4/6、每週六日。試營運 1/29、正式上線 4/1。</p></section>
 <section class="card" data-sheet="wbs"><h2>全部 WBS</h2><div style="overflow-x:auto">__WBS_TABLE__</div></section>
 <section class="card" data-sheet="wbs"><h2>個人 WBS</h2>__WBS_PERSONAL__</section>
