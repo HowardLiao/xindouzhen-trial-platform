@@ -112,7 +112,7 @@ details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 <img class="company-logo" alt="HZ 公司 Logo" src="__HZ__">
 <img class="game-logo" alt="鬥陣聯盟 遊戲 Logo" src="__GAME__">
 <div><h1>鑫鬥陣試營運當責平台</h1><p class="sub">棋牌線上平台試營運檢核表・誰當責、誰執行、誰備援</p></div>
-<div class="spacer"></div><span id="overall" class="badge dark"></span><button class="btn" id="loginBtn" onclick="openLogin()">登入</button>
+<div class="spacer"></div><span id="overall" class="badge dark"></span><button class="btn" id="loginBtn" onclick="openLogin()">登入</button><button class="btn ghost" onclick="doLogout()">登出</button>
 </div></header>
 <div id="loginScreen" style="display:none;position:fixed;inset:0;z-index:50;background:var(--bg);align-items:center;justify-content:center;padding:16px">
 <div class="card" style="width:min(400px,100%);text-align:center;padding:28px">
@@ -123,7 +123,6 @@ details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 <label style="text-align:left;margin-top:10px">密碼<input id="loginPwd" type="password" autocomplete="current-password" placeholder="請輸入密碼" style="width:100%"></label>
 <div id="loginMsg" class="planMsg"></div>
 <button class="btn" style="width:100%;margin-top:14px;padding:10px" onclick="doLogin()">使用 Google 登入（盛欣 Gmail SSO）</button>
-<button class="btn ghost" style="width:100%;margin-top:8px" onclick="closeLogin()">返回檢核表</button>
 <p class="meta" style="margin-top:14px">強制 MFA 兩步驟驗證・依角色群組 RBAC・登入稽核 log<br>正式環境串接 Google Workspace SSO 後啟用</p>
 </div></div>
 <div class="layout">
@@ -342,6 +341,8 @@ function doLogin(){const v=document.getElementById("loginEmail").value.trim().to
 function updateLoginBtn(){const u=state.answers.loginUser;
  document.getElementById("loginBtn").textContent=u?("已登入："+u):"登入";}
 updateLoginBtn();
+if(!state.answers.loginUser){document.getElementById("loginScreen").style.display="flex";}
+function doLogout(){delete state.answers.loginUser;save();updateLoginBtn();document.getElementById("loginScreen").style.display="flex";}
 
 function showSheet(name){
  document.querySelectorAll("[data-sheet]").forEach(el=>{el.style.display=el.dataset.sheet===name?"":"none";});
