@@ -105,7 +105,9 @@ input.invalid{border-color:var(--bad);outline:2px solid #fecaca}
 .empty{border:1px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--mut);background:#fff}
 .redline{border-left:3px solid var(--bad)}.redline ul{margin:0;padding-left:18px;color:#3f3f46}
 details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
-@media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static}.nav{flex-direction:row;flex-wrap:wrap}.toolbar{top:57px}.sub{display:none}}
+@media(max-width:1024px){.wrap{padding:12px}.gates{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}}
+@media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static}.nav{flex-direction:row;flex-wrap:wrap}.toolbar{top:57px}.sub{display:none}table{font-size:13px}button,input,select{min-height:40px}}
+@media(max-width:480px){body{font-size:15px}.card{padding:12px}h1{font-size:19px}#sheetTabs button{font-size:13px;padding:10px 4px}.gates{grid-template-columns:1fr 1fr}}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/frappe-gantt/dist/frappe-gantt.css">
 <script src="https://cdn.jsdelivr.net/npm/frappe-gantt/dist/frappe-gantt.umd.js"></script>
