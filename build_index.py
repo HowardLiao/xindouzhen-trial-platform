@@ -119,7 +119,7 @@ details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 <img class="company-logo" alt="HZ 公司 Logo" src="__HZ__" style="width:56px;height:56px">
 <div style="display:flex;justify-content:center;align-items:center;gap:10px;margin-top:12px"><img class="game-logo" alt="鬥陣聯盟 遊戲 Logo" src="__GAME__"><h1>鑫鬥陣試營運當責平台</h1></div>
 <p class="meta" style="margin:10px 0 18px">登入 IAM 認證<br>所有登入者一律用盛欣 Gmail（Google Workspace）<br>僅允許 <b>@shengxingamers.com</b> 帳號，個人 Gmail 拒絕登入</p>
-<label style="text-align:left">帳號（公司信箱）<input id="loginEmail" type="email" autocomplete="username" placeholder="name@shengxingamers.com" style="width:100%"></label>
+<label style="text-align:left">帳號（公司信箱）<span style="display:flex;align-items:center;gap:0"><input id="loginEmail" type="text" autocomplete="username" placeholder="英文帳號" style="flex:1;border-radius:6px 0 0 6px"><span style="border:1px solid var(--line);border-left:0;border-radius:0 6px 6px 0;padding:7px 10px;background:var(--soft);font-size:13px;color:var(--mut)">@shengxingamers.com</span></span></label>
 <label style="text-align:left;margin-top:10px">密碼<input id="loginPwd" type="password" autocomplete="current-password" placeholder="請輸入密碼" style="width:100%"></label>
 <div id="loginMsg" class="planMsg"></div>
 <button class="btn" style="width:100%;margin-top:14px;padding:10px" onclick="doLogin()">使用 Google 登入（盛欣 Gmail SSO）</button>
@@ -338,7 +338,7 @@ countdown("cdTrial","2027-01-29");countdown("cdLaunch","2027-04-01");
 
 function openLogin(){document.getElementById("loginScreen").style.display="flex";}
 function closeLogin(){document.getElementById("loginScreen").style.display="none";}
-function doLogin(){const v=document.getElementById("loginEmail").value.trim().toLowerCase();
+function doLogin(){let v=document.getElementById("loginEmail").value.trim().toLowerCase().replace(/@.*$/,"");v=v?v+"@shengxingamers.com":"";
  const msg=document.getElementById("loginMsg");
  if(!v.endsWith("@shengxingamers.com")){msg.textContent="僅允許 @shengxingamers.com 公司信箱登入，個人 Gmail 已拒絕。";msg.classList.add("show");return;}
  const pwd=document.getElementById("loginPwd").value;
