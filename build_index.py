@@ -107,8 +107,8 @@ input.invalid{border-color:var(--bad);outline:2px solid #fecaca}
 details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 @media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static}.nav{flex-direction:row;flex-wrap:wrap}.toolbar{top:57px}.sub{display:none}}
 </style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/frappe-gantt@0.6.1/dist/frappe-gantt.css">
-<script src="https://cdn.jsdelivr.net/npm/frappe-gantt@0.6.1/dist/frappe-gantt.umd.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/frappe-gantt/dist/frappe-gantt.css">
+<script src="https://cdn.jsdelivr.net/npm/frappe-gantt/dist/frappe-gantt.umd.js"></script>
 </head><body>
 <header class="topbar"><div class="topbar-in">
 <img class="company-logo" alt="HZ 公司 Logo" src="__HZ__" title="回首頁" style="cursor:pointer" onclick="showSheet('wbs')">
