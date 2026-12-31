@@ -144,11 +144,12 @@ details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 <nav id="sheetTabs" style="display:flex;gap:4px;flex-wrap:wrap;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:4px">
 <button data-tab="overview" onclick="showSheet('overview')">戰情總覽</button>
 <button data-tab="checklist" onclick="showSheet('checklist')">當責檢核表</button>
+<button data-tab="wbs" onclick="showSheet('wbs')">WBS</button>
 <button data-tab="gov" onclick="showSheet('gov')">治理與簽核</button>
 </nav>
 <style>#sheetTabs button{flex:1;border:0;background:transparent;border-radius:7px;padding:8px 12px;cursor:pointer;font-size:14px;font-weight:500;color:var(--mut)}#sheetTabs button.active{background:#fff;color:var(--txt);box-shadow:0 1px 3px rgba(0,0,0,.12)}</style>
 <section class="card" data-sheet="overview"><h2>卡點清單</h2><div id="blockers" class="meta">—</div></section>
-<section class="card" data-sheet="overview"><h2>時程與 WBS</h2>
+<section class="card" data-sheet="wbs"><h2>時程與里程碑</h2>
 <p class="meta">基準：2027 年 1 月底前開始試營運（建議 T0 = 2027-01-29 週五，避開 01-31 週日）、2027-04-01 正式上線。完整個人及全部 WBS 見 <a href="WBS.md">WBS.md</a>。</p>
 <div class="gates">
 <div class="gate"><b>M0 決策凍結</b><br><span class="meta">2027-01-07</span></div>
@@ -162,6 +163,8 @@ details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 <div class="gate"><b>M8 正式上線</b><br><span class="meta">2027-04-01</span></div>
 <div class="gate"><b>M9 陪跑結束</b><br><span class="meta">2027-04-14</span></div>
 </div></section>
+<section class="card" data-sheet="wbs"><h2>全部 WBS</h2><div style="overflow-x:auto">__WBS_TABLE__</div></section>
+<section class="card" data-sheet="wbs"><h2>個人 WBS</h2>__WBS_PERSONAL__</section>
 <section class="card" data-sheet="overview"><h2>Go／No-Go 閘門</h2><div id="gates" class="gates"></div></section>
 <section class="card" data-sheet="gov"><h2>人員切分</h2><div id="people" class="people"></div></section>
 <div class="toolbar" data-sheet="checklist">
@@ -365,6 +368,22 @@ render();
 """
 html=html.replace("__GAME__",b64("assets/game-logo-douzhen-lianmeng.png"))
 html=html.replace("__HZ__",b64("assets/company-logo-hz.png"))
+wbs=(root/"WBS.md").read_text()
+rows=[l for l in wbs.splitlines() if l.startswith("| ") and "---" not in l]
+def tbl(rs):
+    out=['<table style="border-collapse:collapse;font-size:12px;min-width:640px">']
+    for i,r in enumerate(rs):
+        cells=[c.strip() for c in r.strip("|").split("|")]
+        tag="th" if i==0 else "td"
+        out.append("<tr>"+"".join(f'<{tag} style="border:1px solid var(--line);padding:4px 8px;text-align:left">{c}</{tag}>' for c in cells)+"</tr>")
+    return "".join(out)+"</table>"
+html=html.replace("__WBS_TABLE__",tbl(rows[10:]))
+pers=wbs.split("## 個人 WBS")[1].split("## ")[0]
+ph=[]
+for l in pers.splitlines():
+    if l.startswith("### "): ph.append(f"<h3 style='font-size:13px;margin:12px 0 4px'>{l[4:]}</h3>")
+    elif l.startswith("- "): ph.append(f"<div class='meta' style='font-size:12px;color:var(--txt)'>・{l[2:]}</div>")
+html=html.replace("__WBS_PERSONAL__","".join(ph))
 html=html.replace("__DATA__",json.dumps(data,ensure_ascii=False))
 (root/"index.html").write_text(html,encoding="utf-8")
 print("items",len(items),"sections",len(sections),"bytes",len(html.encode()))
