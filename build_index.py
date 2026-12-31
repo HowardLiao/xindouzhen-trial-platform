@@ -252,7 +252,7 @@ function render(){
    <div class="row"><input type="checkbox" ${v.status==="done"?"checked":""} onchange="setItem('${i.id}','status',this.checked?'done':'todo')">
    <div><span class="id">${i.id}</span><span class="t">${esc(i.title)}</span>
    <div class="meta">當責 ${esc(role(i.a).name)}・截止 ${esc(v.due||"未填")}</div></div></div>
-   <details><summary>詳情 ›</summary>
+   <details><summary>詳情 ›</summary><div class="meta" style="margin:6px 0">說明：${esc(i.title)}。當責 ${esc(role(i.a).name)}，執行 ${esc(role(i.r).name)}，截止 ${esc(v.due||"未填")}，完成後填證據驗收。</div>
    <div class="grid">
     <label>狀態<select onchange="setItem('${i.id}','status',this.value)">
      ${[["todo","未開始"],["doing","進行中"],["done","完成"],["blocked","阻塞"],["na","不適用"]].map(([x,t])=>`<option value="${x}" ${v.status===x?"selected":""}>${t}</option>`).join("")}</select></label>
@@ -357,9 +357,10 @@ function countdown(id,date){const el=document.getElementById(id);if(!el)return;
  tick();setInterval(tick,1000);}
 countdown("cdTrial","2027-01-29");countdown("cdLaunch","2027-04-01");
 let frappeGantt=null;
+const EXPLAIN={t4_5:"送給玩家的金幣綁定帳號、不能轉手，防多帳號洗幣與私下賣幣；排行榜只比勝場/成就、不比金幣，獎勵稱號/頭像框。目的：金幣不能買賣，平台是娛樂不是賭博。"};
 function initGantt(){if(frappeGantt||typeof Gantt==="undefined")return;
  frappeGantt=new Gantt("#frappeGantt",__GANTT_TASKS__,{view_mode:"Month",language:"zh",bar_height:18,padding:10,column_width:90,
-  custom_popup_html:t=>`<div style="padding:8px 10px;font-size:13px"><b>${t.name}</b><br>${t._start.toISOString().slice(0,10)} – ${t._end.toISOString().slice(0,10)}</div>`});}
+  custom_popup_html:t=>`<div style="padding:8px 10px;font-size:13px;max-width:320px"><b>${t.name}</b><br>${t._start.toISOString().slice(0,10)} – ${t._end.toISOString().slice(0,10)}<br><span style="color:#555">${EXPLAIN[t.id]||"點開檢核表對應項目看說明與驗收證據。"}</span></div>`});}
 function ganttView(m){initGantt();if(frappeGantt)frappeGantt.change_view_mode(m);}
 
 function openLogin(){document.getElementById("loginScreen").style.display="flex";}
