@@ -158,12 +158,10 @@ details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 <div class="gate"><b>M8 正式上線</b><br><span class="meta">2027-04-01</span></div>
 <div class="gate"><b>M9 陪跑結束</b><br><span class="meta">2027-04-14</span></div>
 </div></section>
-<div data-sheet="wbs" style="display:flex;gap:6px;align-items:center"><span class="meta">WBS 字體</span><button class="btn ghost" onclick="wbsZoom(-1)">A−</button><button class="btn ghost" onclick="wbsZoom(1)">A＋ 放大</button><span class="meta">甘特圖</span><button class="btn ghost" onclick="ganttZoom(-400)">− 縮小</button><button class="btn ghost" onclick="ganttZoom(400)">＋ 拉開</button><input type="range" min="900" max="4000" value="1600" style="flex:1;min-width:140px" oninput="ganttW=+this.value;const g=document.getElementById('gantt');if(g)g.style.minWidth=ganttW+'px'" aria-label="甘特圖拉寬"></div>
-<section class="card" data-sheet="wbs"><h2>例假日（已排除，不排工作）</h2><p style="margin:0;line-height:1.9">元旦 1/1（五）｜春節 2/4（四）–2/10（三）共 7 天｜228 補假 3/1（一）｜清明補假 4/5（一）–4/6（二）｜每週六、日<br><span class="meta">春節與清明期間僅值班陪跑。</span></p></section>
 <section class="card" data-sheet="wbs"><h2>WBS 時間表（Frappe Gantt）</h2>
 <div style="display:flex;gap:6px;margin-bottom:8px"><button class="btn ghost" onclick="ganttView('Day')">日</button><button class="btn ghost" onclick="ganttView('Week')">週</button><button class="btn ghost" onclick="ganttView('Month')">月</button></div>
 <div style="overflow-x:auto"><svg id="frappeGantt"></svg></div>
-<p class="meta">例假日：春節 2/4–2/10、228 補假 3/1、清明 4/5–4/6（不排工作）；試營運 1/29、正式上線 4/1。</p></section>
+<p class="meta">例假日已排除：元旦 1/1、春節 2/4–2/10、228 補假 3/1、清明 4/5–4/6、每週六日。試營運 1/29、正式上線 4/1。</p></section>
 <section class="card" data-sheet="wbs"><h2>全部 WBS</h2><div style="overflow-x:auto">__WBS_TABLE__</div></section>
 <section class="card" data-sheet="wbs"><h2>個人 WBS</h2>__WBS_PERSONAL__</section>
 <section class="card" data-sheet="overview"><h2>Go／No-Go 閘門</h2><div id="gates" class="gates"></div></section>
@@ -344,7 +342,6 @@ function initGantt(){if(frappeGantt||typeof Gantt==="undefined")return;
  frappeGantt=new Gantt("#frappeGantt",__GANTT_TASKS__,{view_mode:"Week",language:"zh",bar_height:22,padding:14,
   custom_popup_html:t=>`<div style="padding:8px 10px;font-size:13px"><b>${t.name}</b><br>${t._start.toISOString().slice(0,10)} – ${t._end.toISOString().slice(0,10)}</div>`});}
 function ganttView(m){initGantt();if(frappeGantt)frappeGantt.change_view_mode(m);}
-initGantt();
 
 function openLogin(){document.getElementById("loginScreen").style.display="flex";}
 function closeLogin(){document.getElementById("loginScreen").style.display="none";}
@@ -354,17 +351,23 @@ function doLogin(){let v=document.getElementById("loginEmail").value.trim();
  if(!pwd){msg.textContent="請輸入密碼。";msg.classList.add("show");return;}
  document.getElementById("loginPwd").value="";
  msg.classList.remove("show");
- state.answers.loginUser=v;save();updateLoginBtn();closeLogin();
+ state.answers.loginUser=v;save();updateLoginBtn();closeLogin();initWbsEdit();
  alert("已以 "+v+" 登入（示範畫面；正式環境將串接 Google Workspace SSO＋MFA）。");}
 function updateLoginBtn(){const u=state.answers.loginUser;
  document.getElementById("loginBtn").textContent=u?("已登入："+u):"登入";}
 updateLoginBtn();
-if(!state.answers.loginUser){document.getElementById("loginScreen").style.display="flex";}
+if(!state.answers.loginUser){document.getElementById("loginScreen").style.display="flex";}else{initWbsEdit();}
+function ownerMatch(a){const u=(state.answers.loginUser||"").toLowerCase();return a.toLowerCase()===u||a.includes(state.answers.loginUser||"\0");}
+function initWbsEdit(){document.querySelectorAll('[data-sheet="wbs"] table tr').forEach(tr=>{const td=tr.querySelectorAll("td");if(td.length<8)return;
+ const a=td[2].textContent.trim();if(!ownerMatch(a))return;
+ [4,5].forEach(i=>{const old=td[i].textContent.trim();const inp=document.createElement("input");inp.type="date";inp.value="2027-"+old;inp.style.cssText="border:1px solid var(--line);border-radius:6px;padding:2px 4px;font-size:12px";
+  inp.onchange=()=>{const nv=inp.value.slice(5);state.log.unshift({at:new Date().toISOString(),by:state.answers.loginUser,item:td[0].textContent.trim()+" "+td[1].textContent.trim(),field:i===4?"起日":"訖日",from:old,to:nv});save();renderLog();alert("已修改並記錄："+old+" → "+nv);};
+  td[i].textContent="";td[i].appendChild(inp);});});}
 function doLogout(){delete state.answers.loginUser;save();updateLoginBtn();document.getElementById("loginScreen").style.display="flex";}
 
 let wbsFont=14;function wbsZoom(d){wbsFont=Math.min(20,Math.max(12,wbsFont+d));document.querySelectorAll('[data-sheet="wbs"] table,[data-sheet="wbs"] td,[data-sheet="wbs"] th').forEach(e=>e.style.fontSize=wbsFont+"px");}
 let ganttW=1600;function ganttZoom(d){ganttW=Math.min(4000,Math.max(900,ganttW+d));const g=document.getElementById('gantt');if(g)g.style.minWidth=ganttW+'px';}
-function showSheet(name){
+function showSheet(name){if(name==="wbs")setTimeout(initGantt,50);
  document.querySelectorAll("[data-sheet]").forEach(el=>{el.style.display=el.dataset.sheet===name?"":"none";});
  document.querySelectorAll("#sheetTabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
  document.querySelector("aside").style.display=name==="checklist"?"":"none";
