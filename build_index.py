@@ -176,6 +176,11 @@ details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 <section class="card" data-sheet="wbs"><h2>全部 WBS</h2><div style="overflow-x:auto">__WBS_TABLE__</div></section>
 <section class="card" data-sheet="wbs"><h2>個人 WBS</h2>__WBS_PERSONAL__</section>
 <section class="card" data-sheet="wbs"><h2>Go／No-Go 閘門</h2><div id="gates" class="gates"></div></section>
+<section class="card" data-sheet="gov"><h2>帳號權限階層</h2><div class="meta" style="line-height:2">
+<b>最高權限：臻禾（我司）</b> — 平台最高管理帳號，管理鑫鬥陣 admin 本身（開通／停用／權限調整／稽核），鑫鬥陣無法變更或移除我司帳號。<br>
+<b>鑫鬥陣 admin</b> — 管理全部營運帳號與日常後台作業，但受我司最高權限帳號管理與稽核。<br>
+一般帳號 — 依角色最小權限，由鑫鬥陣 admin 開通，我司可稽核與停用。
+</div></section>
 <section class="card" data-sheet="gov"><h2>人員切分</h2><div id="people" class="people"></div></section>
 <div class="toolbar" data-sheet="checklist">
 <input id="q" type="search" placeholder="搜尋檢核項目…" style="flex:2;min-width:170px">
