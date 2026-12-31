@@ -108,7 +108,7 @@ details.card summary{font-size:14px;font-weight:600;color:var(--txt)}
 @media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static}.nav{flex-direction:row;flex-wrap:wrap}.toolbar{top:57px}.sub{display:none}}
 </style></head><body>
 <header class="topbar"><div class="topbar-in">
-<img class="company-logo" alt="HZ 公司 Logo" src="__HZ__">
+<img class="company-logo" alt="HZ 公司 Logo" src="__HZ__" title="回首頁" style="cursor:pointer" onclick="showSheet('overview')">
 <img class="game-logo" alt="鬥陣聯盟 遊戲 Logo" src="__GAME__">
 <div><h1>鑫鬥陣試營運當責平台</h1><p class="sub">棋牌線上平台試營運檢核表・誰當責、誰執行、誰備援</p></div>
 <div class="spacer"></div><span id="overall" class="badge dark"></span><button class="btn" id="loginBtn" onclick="openLogin()">登入</button><button class="btn ghost" onclick="doLogout()">登出</button>
