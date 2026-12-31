@@ -258,9 +258,9 @@ WBS_TASKS = [
     {"wbs": "2.3", "task": "條款、隱私、退費、定型化契約定版", "a": "欣燁", "r": "欣燁", "start": "2027-01-05", "end": "2027-01-15", "days": 9, "deliverable": "文件定版＋版本留檔", "gate": "M1"},
     {"wbs": "2.4", "task": "代理改推廣員定義與防幣商切結", "a": "欣燁", "r": "欣燁", "start": "2027-01-08", "end": "2027-01-20", "days": 9, "deliverable": "切結書範本", "gate": "M2"},
     {"wbs": "2.5", "task": "站外社群首期政策定案", "a": "欣燁", "r": "欣燁", "start": "2027-01-04", "end": "2027-01-07", "days": 4, "deliverable": "決策紀錄（Q18）", "gate": "M0"},
-        {"wbs": "3.0", "task": "申請 Domain 與公司官網／客服通道就緒（現正核心焦點）", "a": "建洲", "r": "建洲、柏凱", "start": "2027-01-04", "end": "2027-01-10", "days": 5, "deliverable": "網域所有權證明＋DNS SSL 解析＋客服通道", "gate": "M0"},
-    {"wbs": "3.1", "task": "Apple 組織帳號＋D-U-N-S 送件核准", "a": "建洲", "r": "建洲", "start": "2027-01-04", "end": "2027-01-20", "days": 13, "deliverable": "帳號核准通知", "gate": "M1"},
-    {"wbs": "3.2", "task": "Google Play 組織帳號驗證", "a": "建洲", "r": "建洲", "start": "2027-01-04", "end": "2027-01-20", "days": 13, "deliverable": "帳號核准通知", "gate": "M1"},
+        {"wbs": "3.0", "task": "申請 Domain 與公司官網／客服通道就緒（官網已做好）", "a": "建洲", "r": "建洲、柏凱", "start": "2027-01-04", "end": "2027-01-08", "days": 5, "deliverable": "官網已就緒＋網域解析與客服通道通暢", "gate": "M0"},
+    {"wbs": "3.1", "task": "Apple 組織帳號＋鄧白氏（D-U-N-S）核准（試營運前已就緒）", "a": "建洲", "r": "建洲", "start": "2027-01-04", "end": "2027-01-12", "days": 7, "deliverable": "鄧白氏代碼與 Apple 組織帳號核准通知", "gate": "M1"},
+    {"wbs": "3.2", "task": "Google Play 組織帳號驗證（試營運前已就緒）", "a": "建洲", "r": "建洲", "start": "2027-01-04", "end": "2027-01-12", "days": 7, "deliverable": "Google Play 開發者組織帳號驗證通過", "gate": "M1"},
     {"wbs": "3.3", "task": "後台帳號權限開通（每人一組帳密、權限分級）", "a": "柏凱", "r": "建洲", "start": "2027-01-05", "end": "2027-01-15", "days": 9, "deliverable": "帳號開通清單", "gate": "M1"},
     {"wbs": "3.4", "task": "名片設計（美術小禎設計、欣燁溝通）印製", "a": "欣燁", "r": "美術", "start": "2027-01-08", "end": "2027-01-22", "days": 11, "deliverable": "名片成品＋發放紀錄", "gate": "M2"},
     {"wbs": "4.1", "task": "遊戲清單與規則結算凍結", "a": "欣燁", "r": "柏凱", "start": "2027-01-05", "end": "2027-01-22", "days": 14, "deliverable": "規格凍結版", "gate": "M2"},
@@ -282,9 +282,9 @@ WBS_TASKS = [
     {"wbs": "6.3", "task": "舊歡樂城名單兩份分流（可發送／待清理）", "a": "欣燁", "r": "晉杰", "start": "2027-02-01", "end": "2027-02-19", "days": 10, "deliverable": "兩份名單＋理由碼", "gate": "M5"},
     {"wbs": "6.4", "task": "地推工作清單詢問與排程預算", "a": "欣燁", "r": "欣燁", "start": "2027-02-01", "end": "2027-02-19", "days": 10, "deliverable": "地推計畫核准", "gate": "M5"},
     {"wbs": "6.5", "task": "Send/No-Send 閘門與分批發送", "a": "欣燁", "r": "欣燁", "start": "2027-03-02", "end": "2027-03-19", "days": 14, "deliverable": "發送紀錄＋退訂監控", "gate": "M6"},
-    {"wbs": "7.1", "task": "商店文案、隱私標籤、年齡分級、台灣分級登錄（現正進行）", "a": "建洲", "r": "建洲", "start": "2027-01-04", "end": "2027-01-15", "days": 9, "deliverable": "送審包＋分級登錄證明（建洲主責現正進行）", "gate": "M1"},
-    {"wbs": "7.2", "task": "TestFlight／Google Play 封閉測試建置與發布", "a": "建洲", "r": "建洲、修哥", "start": "2027-01-08", "end": "2027-01-22", "days": 11, "deliverable": "封測版本＋內部演練報告", "gate": "M2"},
-    {"wbs": "7.3", "task": "雙平台正式版提審、退件修改與核准取得（最晚一月底完成）", "a": "建洲", "r": "建洲、柏凱", "start": "2027-01-12", "end": "2027-01-29", "days": 14, "deliverable": "雙平台核准通知（建洲當責，最晚一月底前完成）", "gate": "T0"},
+    {"wbs": "7.1", "task": "商店文案、隱私標籤、年齡分級、台灣分級送登白氏", "a": "建洲", "r": "建洲", "start": "2027-01-04", "end": "2027-01-12", "days": 7, "deliverable": "商店送審包＋送登白氏分級證明已完成", "gate": "M1"},
+    {"wbs": "7.2", "task": "TestFlight／Google Play 封閉測試建置與發布（已就緒）", "a": "建洲", "r": "建洲、修哥", "start": "2027-01-08", "end": "2027-01-18", "days": 8, "deliverable": "雙平台封測版本內部演練通過", "gate": "M2"},
+    {"wbs": "7.3", "task": "雙平台正式版提審與核准上架（iOS/Android 試營運前已上架）", "a": "建洲", "r": "建洲、柏凱", "start": "2027-01-12", "end": "2027-01-26", "days": 11, "deliverable": "雙平台（iOS/Android）正式上架完成通知（上架完畢才試營運）", "gate": "T0"},
     {"wbs": "7.4", "task": "強制更新、發布暫停、版本回退機制演練", "a": "建洲", "r": "建洲、柏凱", "start": "2027-01-18", "end": "2027-01-28", "days": 9, "deliverable": "版本控制與回退演練紀錄", "gate": "M3"},
     {"wbs": "8.1", "task": "正式上線 4/1 與行銷投放", "a": "欣燁", "r": "欣燁", "start": "2027-04-01", "end": "2027-04-01", "days": 1, "deliverable": "上線公告", "gate": "M8"},
     {"wbs": "8.2", "task": "上線陪跑 Hypercare", "a": "欣燁", "r": "晉杰", "start": "2027-04-01", "end": "2027-04-14", "days": 8, "deliverable": "結案報告", "gate": "M9"}
@@ -294,9 +294,9 @@ WBS_TASKS = [
 WEEKS = [
     {"id": "W1", "topic": "決策凍結", "name": "第 1 週 (W1) 決策凍結", "badge": "01/04–01/08", "range": "01-04（一）～ 01-08（五）", "start": "2027-01-04", "end": "2027-01-08", "days": "5天", "focus": "Q1–Q19 決策凍結、企劃書送簽、雙平台提審與官網送登白氏（現正進行）", "milestone": "M0 決策凍結 (01-07)", "dep": "無"},
     {"id": "W2", "topic": "法遵與帳號", "name": "第 2 週 (W2) 法遵與帳號", "badge": "01/11–01/15", "range": "01-11（一）～ 01-15（五）", "start": "2027-01-11", "end": "2027-01-15", "days": "5天", "focus": "條款定版、教材 T-14、雙平台審查追蹤、TestFlight 封測發布（建洲）", "milestone": "M1 法遵帳號 (01-15)", "dep": "W1 決策"},
-    {"id": "W3", "topic": "產品凍結", "name": "第 3 週 (W3) 產品凍結", "badge": "01/18–01/22", "range": "01-18（一）～ 01-22（五）", "start": "2027-01-18", "end": "2027-01-22", "days": "5天", "focus": "產品規格凍結、名片印製、雙平台審查衝刺、封測演練", "milestone": "M2 產品凍結 (01-22)", "dep": "W2 法遵定版"},
+    {"id": "W3", "topic": "雙平台審查衝刺", "name": "第 3 週 (W3) 雙平台審查衝刺", "badge": "01/18–01/22", "range": "01-18（一）～ 01-22（五）", "start": "2027-01-18", "end": "2027-01-22", "days": "5天", "focus": "雙平台審查衝刺、TestFlight 封測演練、客服 SOP 與話術培訓（產品早就凍結完工）", "milestone": "雙平台審查衝刺", "dep": "產品早就凍結"},
     {"id": "W4", "topic": "培訓考核", "name": "第 4 週 (W4) 培訓考核與演練", "badge": "01/25–01/28", "range": "01-25（一）～ 01-28（四）", "start": "2027-01-25", "end": "2027-01-28", "days": "4天", "focus": "雙平台審查核准收尾、考核 T-3、S1–S7 演練、Go/No-Go 簽核", "milestone": "M3 培訓考核完成 (01-28)", "dep": "W3 產品凍結"},
-    {"id": "T0", "topic": "試營運開服", "name": "試營運日 (T0 雙平台已上架開服)", "badge": "01/29", "range": "01-29（五）", "start": "2027-01-29", "end": "2027-01-29", "days": "1天", "focus": "雙平台 iOS/Android 已上架、官網已好並送登白氏、白名單 200 人開服", "milestone": "M4 試營運雙平台上架 (01-29)", "dep": "Go 簽核"},
+    {"id": "T0", "topic": "試營運開服", "name": "試營運日 (T0 雙平台已上架開服)", "badge": "01/29", "range": "01-29（五）", "start": "2027-01-29", "end": "2027-01-29", "days": "1天", "focus": "產品早就好了、iOS/Android 雙平台已上架、官網已好並送登白氏，方准開服試營運", "milestone": "M4 試營運雙平台上架 (01-29)", "dep": "產品完工＋雙平台上架"},
     {"id": "W5-W6", "topic": "春節守備", "name": "第 5–6 週 (春節守備)", "badge": "02/01–02/10", "range": "02-01（一）～ 02-10（三）", "start": "2027-02-01", "end": "2027-02-10", "days": "3天+春節值班", "focus": "首週數據檢討、名單分流啟動、春節值班（客服/風控/技術各 1 人）", "milestone": "春節無休維運守備", "dep": "T0 試營運"},
     {"id": "W7-W8", "topic": "穩定放量", "name": "第 7–8 週 穩定放量", "badge": "02/11–02/26", "range": "02-11（四）～ 02-26（五）", "start": "2027-02-11", "end": "2027-02-26", "days": "12天", "focus": "放量決策、名單兩份分流完成、地推計畫、封閉測試", "milestone": "M5 試營運穩定 (02-28)", "dep": "春節後"},
     {"id": "W9-W11", "topic": "名單發送", "name": "第 9–11 週 名單發送", "badge": "03/02–03/19", "range": "03-02（二）～ 03-19（五）", "start": "2027-03-02", "end": "2027-03-19", "days": "14天", "focus": "舊名單分批發送（春節後、每日上限、退訂監控）", "milestone": "M6 名單分批發送 (03-02)", "dep": "Send 閘門"},
@@ -309,7 +309,7 @@ WEEKS = [
 MILESTONES = [
     {"id": "M0", "name": "決策凍結", "date": "2027-01-07", "desc": "Q1–Q19 定案、企劃書與政策凍結"},
     {"id": "M1", "name": "法遵帳號", "date": "2027-01-15", "desc": "條款定版、雙平台組織帳號送件、後台開通"},
-    {"id": "M2", "name": "產品凍結", "date": "2027-01-22", "desc": "遊戲規格、防轉幣機制、客服SOP定案"},
+    {"id": "M2", "name": "產品早就凍結", "date": "已凍結", "desc": "產品早就凍結好了：遊戲規則、伺服器代碼與防弊機制全數完工", "status": "done"},
     {"id": "M3", "name": "培訓考核", "date": "2027-01-28", "desc": "壓測弱掃、T-3考核認證、Go/No-Go簽核"},
     {"id": "T0", "name": "試營運雙平台上架", "date": "2027-01-29", "desc": "雙平台 iOS/Android 已上架、官網已好並送登白氏、白名單開服"},
     {"id": "M5", "name": "試營運穩定", "date": "2027-02-28", "desc": "留存、斷線率、SLA達放量門檻"},
@@ -1053,9 +1053,9 @@ body.presentation-mode .kpi-val { font-size: 34px; }
           <div class="kpi-sub"><span id="statsDoing" style="color:#0284c7">0 進行中</span>・<span id="statsBlocked" style="color:var(--bad)">0 阻塞</span></div>
         </div>
         <div class="kpi-card">
-          <span class="kpi-label">關鍵決策待定</span>
-          <div class="kpi-val" id="statsQuestions">0／19</div>
-          <div class="kpi-sub">Q1–Q19 決策簽核進行中</div>
+          <span class="kpi-label">雙平台與官網</span>
+          <div class="kpi-val" style="color:var(--ok); font-size:22px; font-weight:800;">iOS / Android 已就緒</div>
+          <div class="kpi-sub">官網已好・送登白氏・試營運前已上架</div>
         </div>
       </div>
 
@@ -1208,12 +1208,7 @@ body.presentation-mode .kpi-val { font-size: 34px; }
       <div class="roles-grid" id="rolesGrid" style="margin-top: 12px;"></div>
     </div>
 
-    <!-- 關鍵決策 Q1–Q19 簽核板 -->
-    <div class="card" style="margin-bottom: 16px;">
-      <h2 class="card-title">📝 待確認關鍵決策（Q1–Q19 定案板）</h2>
-      <p class="card-desc">修改後即時自動存入本機儲存空間・M0 決策凍結必須於 01-07 前全部定案簽核</p>
-      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; margin-top: 12px;" id="questionsGrid"></div>
-    </div>
+
 
     <!-- 四方簽核欄 -->
     <div class="card" style="margin-bottom: 16px;">
@@ -1349,7 +1344,7 @@ const SECTION_PLAN = {
 
 // 所有程式與工程動作現今已全數完成
 const COMPLETED_ENGINEERING_WBS = new Set([
-  "3.3", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8", "4.9", "7.4"
+  "3.0", "3.1", "3.2", "3.3", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8", "4.9", "7.1", "7.2", "7.4"
 ]);
 
 // 預先設定已完成的工程項目
@@ -1466,12 +1461,12 @@ function renderMilestones() {
   
   container.innerHTML = DATA.milestones.map((m, idx) => {
     let cls = "";
-    if (m.id === "M0") cls = "current";
+    if (m.status === "done" || m.id === "M2") cls = "done"; else if (m.id === "M0") cls = "current";
     return `
       <div class="ms-node ${cls}" title="${m.desc}">
         <span class="ms-code">${m.id}</span>
         <div class="ms-name">${m.name}</div>
-        <div class="ms-date">${m.date.slice(5)}</div>
+        <div class="ms-date">${m.date.includes("-") ? m.date.slice(5) : m.date}</div>
       </div>
     `;
   }).join("");
@@ -1655,7 +1650,7 @@ function updateGlobalStats() {
 
   // 所有程式與工程動作現今已全數完成
 const COMPLETED_ENGINEERING_WBS = new Set([
-  "3.3", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8", "4.9", "7.4"
+  "3.0", "3.1", "3.2", "3.3", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8", "4.9", "7.1", "7.2", "7.4"
 ]);
 
 // 預先設定已完成的工程項目
@@ -1711,7 +1706,7 @@ DATA.items.forEach(i => {
 
   // 待確認問題
   const answeredQ = Object.keys(state.answers).filter(k => k.startsWith("Q") && state.answers[k]).length;
-  document.getElementById("statsQuestions").textContent = `${DATA.questions.length - answeredQ}／${DATA.questions.length}`;
+  
 
   // 健康度燈號
   const badge = document.getElementById("healthLightBadge");
@@ -2187,7 +2182,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
   renderChecklist();
   renderRolesGrid();
-  renderQuestions();
+  // renderQuestions(); removed as requested
   renderSigns();
   renderAuditLog();
 });
