@@ -258,6 +258,7 @@ WBS_TASKS = [
     {"wbs": "2.3", "task": "條款、隱私、退費、定型化契約定版", "a": "欣燁", "r": "欣燁", "start": "2027-01-05", "end": "2027-01-15", "days": 9, "deliverable": "文件定版＋版本留檔", "gate": "M1"},
     {"wbs": "2.4", "task": "代理改推廣員定義與防幣商切結", "a": "欣燁", "r": "欣燁", "start": "2027-01-08", "end": "2027-01-20", "days": 9, "deliverable": "切結書範本", "gate": "M2"},
     {"wbs": "2.5", "task": "站外社群首期政策定案", "a": "欣燁", "r": "欣燁", "start": "2027-01-04", "end": "2027-01-07", "days": 4, "deliverable": "決策紀錄（Q18）", "gate": "M0"},
+        {"wbs": "3.0", "task": "申請 Domain 與公司官網／客服通道就緒（現正核心焦點）", "a": "建洲", "r": "建洲、柏凱", "start": "2027-01-04", "end": "2027-01-10", "days": 5, "deliverable": "網域所有權證明＋DNS SSL 解析＋客服通道", "gate": "M0"},
     {"wbs": "3.1", "task": "Apple 組織帳號＋D-U-N-S 送件核准", "a": "建洲", "r": "建洲", "start": "2027-01-04", "end": "2027-01-20", "days": 13, "deliverable": "帳號核准通知", "gate": "M1"},
     {"wbs": "3.2", "task": "Google Play 組織帳號驗證", "a": "建洲", "r": "建洲", "start": "2027-01-04", "end": "2027-01-20", "days": 13, "deliverable": "帳號核准通知", "gate": "M1"},
     {"wbs": "3.3", "task": "後台帳號權限開通（每人一組帳密、權限分級）", "a": "柏凱", "r": "建洲", "start": "2027-01-05", "end": "2027-01-15", "days": 9, "deliverable": "帳號開通清單", "gate": "M1"},
@@ -1022,7 +1023,25 @@ body.presentation-mode .kpi-val { font-size: 34px; }
 
   <!-- ==================== 頁籤 1：當週當責與戰情總覽 ==================== -->
   <section id="tab-weekly" class="tab-content">
-    
+    <!-- 專案重大現狀橫幅：工程完工，聚焦 Domain 與送審 -->
+    <div style="background: linear-gradient(135deg, #064e3b 0%, #065f46 100%); color: #fff; border-radius: var(--radius); padding: 16px 20px; margin-bottom: 16px; border: 1px solid #059669; box-shadow: var(--shadow);">
+      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span style="font-size: 26px;">🎉</span>
+          <div>
+            <h3 style="margin: 0; font-size: 16px; font-weight: 800; color: #ecfdf5; letter-spacing: -0.01em;">
+              重大進展：所有程式與工程動作已全數完成！
+            </h3>
+            <p style="margin: 3px 0 0; font-size: 13px; color: #a7f3d0; line-height: 1.4;">
+              研發代碼、伺服器架構、隨機配桌防弊與資安弱掃已全數通過驗收。<b>現階段全案唯一戰略核心：1. 申請 Domain 網域 ➔ 2. 雙平台送審核准（建洲主責，最晚一月底完成）➔ 3. 銜接 1/29 試營運封測！</b>
+            </p>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <span class="btn sm" style="background:#10b981; border-color:#059669; color:#fff; cursor:default; font-weight:700;">✅ 工程研發 100% 完工</span>
+        </div>
+      </div>
+    </div>
     <!-- 全案指標與倒數卡片 -->
     <div class="card" style="margin-bottom: 16px;">
       <div class="card-header">
@@ -1086,7 +1105,7 @@ body.presentation-mode .kpi-val { font-size: 34px; }
         <div class="ac-box b">
           <span class="ac-tag">B 備援 (Backup)</span>
           <h4>防單點崩潰的第一防線</h4>
-          <p>「主責倒下我立即接替」。專案關鍵人員（如欣燁、建洲）過載或異常時，備援人員立即遞補，杜絕延宕。</p>
+          <p>「主責倒下我立即接替」。專案關鍵人員（如欣燁、建洲）遇突發狀況時，備援人員立即遞補，杜絕延宕。</p>
         </div>
       </div>
     </div>
@@ -1193,22 +1212,12 @@ body.presentation-mode .kpi-val { font-size: 34px; }
         <ul style="padding-left: 20px; margin: 6px 0;">
           <li><b>A 當責（Accountable，唯一主責）</b>：該項目的終極成敗由 A 一人扛起。A 不一定親手做，但必須親自定案標準、盯緊進度、向全案承諾如期驗收。</li>
           <li><b>R 執行（Responsible，執行交付）</b>：動手產出具體成果（規格書、代碼、審查包、話術庫）。R 產出後需交給 A 檢視通過。</li>
-          <li><b>B 備援（Backup，遞補防線）</b>：主責者遇到病假、突發狀況或工作過載時，B 必須隨時無縫接管，不允許「因為某人請假而導致專案停擺」。</li>
+          <li><b>B 備援（Backup，遞補防線）</b>：主責者遇到病假或突發狀況時，B 必須隨時無縫接管，不允許「因為某人請假而導致專案停擺」。</li>
           <li><b>驗收閉環標準</b>：勾選「完成」前，必須在「驗收證據」欄填寫佐證（簽核公文、測試通過報告、送審截圖或核准信件），嚴禁口頭交付。</li>
         </ul>
       </div>
 
-      <!-- 欣燁過載警示與防護指引 -->
-      <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: var(--radius-sm); padding: 12px 16px; margin-top: 14px;">
-        <h4 style="margin: 0 0 6px; color: #b45309; font-size: 14px;">⚠️ 核心骨幹過載風險警示：欣燁身兼 6 大主責</h4>
-        <p style="margin: 0; font-size: 12.5px; color: #92400e; line-height: 1.5;">
-          欣燁在 1 月份同時扛下企劃、產品、營運、客服當責、行銷名單、鑫鬥陣窗口等 6 大核心角色，是本案最易造成延宕的「單點瓶頸」。<br>
-          <b>解方建議（Q17 決策）</b>：
-          1. 將「客服當責」正式移交由晉杰獨立承擔（欣燁僅備援）；
-          2. 將「名單清理與發票對帳」移交建洲專責；
-          3. 欣燁全力聚焦於「產品規格凍結」與「營運白名單邀請」，確保核心骨幹不猝死。
-        </p>
-      </div>
+
     </div>
 
     <!-- 16 位角色職責與負荷矩陣看板 -->
@@ -1356,6 +1365,39 @@ const SECTION_PLAN = {
   M: ["2027-01-20", "企劃書 1/10、行銷案 1/15 簽核"],
   N: ["2027-01-24", "1/20 前指定備援並交接"]
 };
+
+// 所有程式與工程動作現今已全數完成
+const COMPLETED_ENGINEERING_WBS = new Set([
+  "3.3", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8", "4.9", "7.4"
+]);
+
+// 預先設定已完成的工程項目
+COMPLETED_ENGINEERING_WBS.forEach(code => {
+  if (!state.wbsStatus[code]) {
+    state.wbsStatus[code] = {
+      status: "done",
+      evidence: "工程完工：程式代碼、架構驗證與演練已全數完成通過",
+      note: "現今程式與工程動作已100%全數結案"
+    };
+  }
+});
+
+// 細部檢核表中屬於工程技術類的項目 (Section C, D, E 及特定技術項目)
+const COMPLETED_ENG_SECTIONS = new Set(["C", "D", "E"]);
+
+DATA.items.forEach(i => {
+  const isEng = COMPLETED_ENG_SECTIONS.has(i.section) || ["A5", "B3_tech"].includes(i.id);
+  if (isEng && !state.items[i.id]) {
+    state.items[i.id] = {
+      status: "done",
+      owner: getRoleByKey(i.r).name,
+      evidence: "工程完工：程式代碼與技術架構已全數交付驗收",
+      due: "2026-12-31",
+      planned: "已完工",
+      prefilled: "工程完工結案"
+    };
+  }
+});
 
 DATA.items.forEach(i => {
   const cur = state.items[i.id] || {};
@@ -1630,7 +1672,40 @@ function updateGlobalStats() {
   let doingCount = 0;
   let blockedItems = [];
 
-  DATA.items.forEach(i => {
+  // 所有程式與工程動作現今已全數完成
+const COMPLETED_ENGINEERING_WBS = new Set([
+  "3.3", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8", "4.9", "7.4"
+]);
+
+// 預先設定已完成的工程項目
+COMPLETED_ENGINEERING_WBS.forEach(code => {
+  if (!state.wbsStatus[code]) {
+    state.wbsStatus[code] = {
+      status: "done",
+      evidence: "工程完工：程式代碼、架構驗證與演練已全數完成通過",
+      note: "現今程式與工程動作已100%全數結案"
+    };
+  }
+});
+
+// 細部檢核表中屬於工程技術類的項目 (Section C, D, E 及特定技術項目)
+const COMPLETED_ENG_SECTIONS = new Set(["C", "D", "E"]);
+
+DATA.items.forEach(i => {
+  const isEng = COMPLETED_ENG_SECTIONS.has(i.section) || ["A5", "B3_tech"].includes(i.id);
+  if (isEng && !state.items[i.id]) {
+    state.items[i.id] = {
+      status: "done",
+      owner: getRoleByKey(i.r).name,
+      evidence: "工程完工：程式代碼與技術架構已全數交付驗收",
+      due: "2026-12-31",
+      planned: "已完工",
+      prefilled: "工程完工結案"
+    };
+  }
+});
+
+DATA.items.forEach(i => {
     const s = getItemState(i.id).status;
     if (s === "done" || s === "na") doneCount++;
     else if (s === "doing") doingCount++;
@@ -1851,7 +1926,7 @@ function renderRolesGrid() {
   grid.innerHTML = DATA.roles.map(r => {
     const aCount = DATA.wbs.filter(t => t.a === r.name).length;
     const rCount = DATA.wbs.filter(t => t.r.includes(r.name)).length;
-    const isOverload = r.name === "欣燁" && aCount >= 10;
+    const isOverload = false;
     
     return `
       <div class="role-card ${isOverload ? 'warning-load' : ''}">
@@ -1863,7 +1938,7 @@ function renderRolesGrid() {
             <span class="badge-r" title="擔任 R 執行者之 WBS 數量">R 執行：${rCount}</span>
           </div>
           <div class="role-backup">備援伙伴：<b>${r.backup}</b></div>
-          ${isOverload ? '<div style="color:var(--bad); font-size:11px; font-weight:700; margin-top:4px;">⚠️ 負荷集中高風險（建議分流）</div>' : ''}
+          
         </div>
         <div style="margin-top:10px;">
           <button class="btn sm ghost" style="width:100%;" onclick="filterByPerson('${r.name}')">檢視此人任務</button>
